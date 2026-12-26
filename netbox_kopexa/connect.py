@@ -25,14 +25,6 @@ LOGO = "https://raw.githubusercontent.com/kopexa-grc/netbox-kopexa/main/.github/
 VALID = 60 * 60
 
 
-class Manifest(kopexa.AppManifest):
-    """With a logo, which the SDK does not know yet. Kopexa loads it once, when the app
-    is registered, and goes on without it if that fails."""
-
-    def to_dict(self) -> dict:
-        return {**super().to_dict(), "logo_url": LOGO}
-
-
 def _absolute(request, name: str) -> str:
     return request.build_absolute_uri(reverse(f"plugins:netbox_kopexa:{name}"))
 
@@ -71,12 +63,13 @@ def manifest(request, connection) -> kopexa.AppManifest:
     parts = urlsplit(redirect)
     # Kopexa returns to https only, or to this very machine.
     returns = parts.scheme == "https" or parts.hostname in ("localhost", "127.0.0.1")
-    return Manifest(
+    return kopexa.AppManifest(
         name=f"NetBox {host}"[:34].rstrip(".- "),
         description="Syncs devices, virtual machines, clusters and sites from NetBox.",
         permissions={"assets": "write"},
         key=client.load_key(connection),
         homepage_url=links.SOURCE,
+        logo_url=LOGO,
         redirect_url=redirect if returns else "",
         setup_url=_absolute(request, "installed"),
     )
