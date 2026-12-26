@@ -21,6 +21,7 @@ from .models import Connection, PendingChange, SyncRecord, Target
 
 STATE = "netbox_kopexa_state"
 INSTALLING = "netbox_kopexa_installing"
+LOGO = "https://raw.githubusercontent.com/kopexa-grc/netbox-kopexa/main/.github/assets/app-logo.png"
 VALID = 60 * 60
 
 
@@ -68,6 +69,7 @@ def manifest(request, connection) -> kopexa.AppManifest:
         permissions={"assets": "write"},
         key=client.load_key(connection),
         homepage_url=links.SOURCE,
+        logo_url=LOGO,
         redirect_url=redirect if returns else "",
         setup_url=_absolute(request, "installed"),
     )

@@ -1,4 +1,8 @@
+import base64
 import html
+import json
+import struct
+from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
@@ -39,6 +43,18 @@ class SetupTest(ViewCase):
         self.client.post(url("connect"), secure=True)
         link = self.client.get(url("connect"), secure=True).context["link"]
         return parse_qs(urlsplit(link).fragment)["state"][0]
+
+    def test_the_registration_names_a_logo_that_exists(self):
+        self.begin()
+        link = self.client.get(url("connect"), secure=True).context["link"]
+        encoded = parse_qs(urlsplit(link).fragment)["manifest"][0]
+        manifest = json.loads(base64.urlsafe_b64decode(encoded + "=="))
+        self.assertEqual(manifest["permissions"], {"assets": "write"})
+        folder, _, path = manifest["logo_url"].partition("/main/")
+        self.assertEqual(folder, "https://raw.githubusercontent.com/kopexa-grc/netbox-kopexa")
+        image = (Path(connect.__file__).parents[1] / path).read_bytes()
+        width, height = struct.unpack(">II", image[16:24])
+        self.assertEqual((image[:4], width), (b"\x89PNG", height))
 
     def test_the_whole_way(self):
         state = self.begin()
