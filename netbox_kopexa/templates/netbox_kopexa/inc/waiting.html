@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="alert alert-info d-flex align-items-center gap-3">
+  <div class="flex-fill">{% blocktrans with space=target.space_name %}{{ space }} is not synced yet. Review the selection and asset types, then start the sync.{% endblocktrans %}</div>
+  {% if show_link %}<a class="btn btn-outline-primary" href="{{ target.get_absolute_url }}">{% trans "Selection" %}</a>{% endif %}
+  <form method="post" action="{% url 'plugins:netbox_kopexa:start_target' pk=target.pk %}">{% csrf_token %}<button class="btn btn-primary">{% trans "Start sync" %}</button></form>
+</div>

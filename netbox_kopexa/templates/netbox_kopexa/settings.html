@@ -1,0 +1,18 @@
+{% extends 'generic/_base.html' %}
+{% load form_helpers i18n %}
+{% block title %}{% trans "Settings" %}{% endblock %}
+{% block controls %}<span class="text-body">{% include 'netbox_kopexa/inc/logo.html' %}</span>{% endblock %}
+{% block tabs %}
+  <ul class="nav nav-tabs">
+    <li class="nav-item"><a class="nav-link{% if tab == 'general' %} active{% endif %}" href="{% url 'plugins:netbox_kopexa:settings' %}">{% trans "General" %}</a></li>
+    <li class="nav-item"><a class="nav-link{% if tab == 'status' %} active{% endif %}" href="{% url 'plugins:netbox_kopexa:settings_status' %}">{% trans "Status" %}</a></li>
+    <li class="nav-item"><a class="nav-link{% if tab == 'spaces' %} active{% endif %}" href="{% url 'plugins:netbox_kopexa:settings_spaces' %}">{% trans "Spaces" %}</a></li>
+    <li class="nav-item"><a class="nav-link{% if tab == 'connection' %} active{% endif %}" href="{% url 'plugins:netbox_kopexa:settings_connection' %}">{% trans "Connection" %}</a></li>
+  </ul>
+{% endblock %}
+{% block content %}
+<form method="post" style="max-width: 60rem">{% csrf_token %}
+  {% for group in form.fieldsets %}{% render_fieldset form group %}{% endfor %}
+  <div class="text-end"><button class="btn btn-primary">{% trans "Save" %}</button></div>
+</form>
+{% endblock %}

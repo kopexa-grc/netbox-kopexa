@@ -1,0 +1,19 @@
+{% extends 'netbox_kopexa/settings.html' %}
+{% load form_helpers i18n %}
+{% block content %}
+<form method="post" class="card" style="max-width: 60rem">{% csrf_token %}
+  <h2 class="card-header">{% trans "Status mapping" %}
+    <div class="card-actions"><a class="btn btn-ghost-primary btn-sm" href="?suggest=1"><i class="mdi mdi-auto-fix" aria-hidden="true"></i> {% trans "Use suggested mapping" %}</a></div>
+  </h2>
+  <div class="card-body">
+    <p>{% trans "Choose which status an asset gets in Kopexa for each status in NetBox." %}</p>
+    <ul class="text-secondary">
+      <li>{% trans "The status is only updated when it changes in NetBox. Until then, manual changes in Kopexa are kept." %}</li>
+      <li>{% trans "Saving starts a full sync and applies the changes to all existing objects." %}</li>
+      <li>{% trans "“Draft” doesn't reset assets that are already active in Kopexa." %}</li>
+    </ul>
+    {% render_form form %}
+  </div>
+  <div class="card-footer text-end"><button class="btn btn-primary">{% trans "Save" %}</button></div>
+</form>
+{% endblock %}

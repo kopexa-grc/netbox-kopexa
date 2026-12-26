@@ -1,0 +1,119 @@
+{% extends 'generic/_base.html' %}
+{% load helpers i18n %}
+{% block title %}{% trans "Kopexa" %}{% endblock %}
+{% block controls %}
+  {% if connection and may_change and connection.status == "active" %}
+    <form method="post" action="{% url 'plugins:netbox_kopexa:sync' %}">{% csrf_token %}
+      <button class="btn btn-primary"{% if not enabled %} disabled{% endif %}><i class="mdi mdi-sync"></i> {% trans "Sync now" %}</button>
+    </form>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% if not enabled %}
+  <div class="alert alert-warning">{% if isolated %}{% trans "Sync is disabled because ISOLATED_DEPLOYMENT is set." %}{% else %}{% trans "The plugin is disabled in configuration.py. No data is sent." %}{% endif %}</div>
+{% endif %}
+{% if not connection %}
+  <div class="card"><div class="card-body text-center py-5">
+    <div class="text-body mb-4">{% include 'netbox_kopexa/inc/logo.html' with height=44 %}</div>
+    <h2>{% trans "Sync your inventory to Kopexa" %}</h2>
+    <p class="text-secondary mx-auto" style="max-width: 40rem">{% trans "Devices, virtual machines, clusters and sites are synced to Kopexa as assets. The sync is one-way: NetBox is never changed." %}</p>
+    {% if may_change %}
+      <form method="post" action="{% url 'plugins:netbox_kopexa:connect' %}">{% csrf_token %}
+        <button class="btn btn-primary">{% trans "Connect to Kopexa" %}</button>
+      </form>
+    {% endif %}
+    <p class="mt-4 mb-0"><a href="{{ links.DOCS }}" target="_blank" rel="noopener">{% trans "Kopexa developer docs" %}</a></p>
+  </div></div>
+{% else %}
+  {% if problem %}
+    <div class="alert alert-danger">
+      <strong>{% trans "The last sync failed." %}</strong> {{ problem }}
+      {% if connection.paused %}{% trans "Next attempt:" %} {{ connection.paused_until|date:"H:i" }}.{% endif %}
+      {% if manage_link and may_change %}<a href="{{ manage_link }}" target="_blank" rel="noopener noreferrer">{% trans "Open the app in Kopexa" %}</a> · <a href="{% url 'plugins:netbox_kopexa:settings_connection' %}">{% trans "Connection" %}</a>{% endif %}
+    </div>
+  {% endif %}
+  {% if connection.status == "new" %}
+    <div class="alert alert-info d-flex align-items-center gap-3">
+      <div class="flex-fill">
+        {% if targets %}{% trans "Review the selection below, then start the sync. Nothing is sent before that." %}
+        {% else %}{% trans "Setup is not complete." %}{% endif %}
+      </div>
+      {% if may_change %}
+        {% if targets %}
+          <form method="post" action="{% url 'plugins:netbox_kopexa:start' %}">{% csrf_token %}<button class="btn btn-primary">{% trans "Start sync" %}</button></form>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'plugins:netbox_kopexa:connect' %}">{% trans "Continue" %}</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+  {% for item in targets %}
+    {% if may_change and connection.status == "active" and not item.target.started %}{% include 'netbox_kopexa/inc/waiting.html' with target=item.target show_link=True %}{% endif %}
+    {% if item.target.held_back %}
+      <div class="alert alert-warning d-flex align-items-center gap-3">
+        <div class="flex-fill">
+          {% blocktrans with count=item.target.held_back space=item.target.space_name %}{{ count }} objects in {{ space }} were deleted in NetBox. That's a lot, so please confirm before they are marked as disposed in Kopexa.{% endblocktrans %}
+          <a href="{% url 'plugins:netbox_kopexa:records' %}?state=gone">{% trans "View" %}</a>
+          {% if item.target.release_brake %}{% trans "Confirmed. The assets will be updated with the next sync." %}{% endif %}
+        </div>
+        {% if may_change and not item.target.release_brake %}
+          <form method="post" action="{% url 'plugins:netbox_kopexa:release' pk=item.target.pk %}">{% csrf_token %}
+            <input type="hidden" name="count" value="{{ item.target.held_back }}">
+            <button class="btn btn-warning">{% trans "Mark as disposed" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endfor %}
+  <div class="row row-cards mb-3">
+    {% for label, count, state, color in tiles %}
+      <div class="col col-6 col-lg-3">
+        <a class="card card-link card-sm mb-0" href="{% url 'plugins:netbox_kopexa:records' %}?state={{ state }}"><div class="card-body">
+          <div class="text-secondary">{{ label }}</div>
+          <div class="h1 mb-0{% if count and color %} text-{{ color }}{% endif %}">{{ count }}</div>
+        </div></a>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="row">
+    <div class="col col-12 col-lg-8">
+      <div class="card">
+        <h2 class="card-header">{% trans "Spaces in Kopexa" %}</h2>
+        <div class="table-responsive"><table class="table table-hover">
+          <thead><tr><th>{% trans "Kopexa space" %}</th><th>{% trans "What to sync" %}</th><th>{% trans "Synced" %}</th><th>{% trans "Rejected" %}</th><th></th></tr></thead>
+          <tbody>
+          {% for row in targets %}
+            <tr>
+              <td>{{ row.target.space_name }}{% if row.target.unreachable %}<div class="text-danger">{% blocktrans with since=row.target.unreachable|date:"Y-m-d H:i" %}No access since the last attempt on {{ since }}. Existing assets stay in Kopexa.{% endblocktrans %}</div>{% endif %}</td><td>{{ row.target.get_mode_display }}</td>
+              <td>{{ row.synced|default:0 }}</td><td{% if row.rejected %} class="text-danger"{% endif %}>{{ row.rejected|default:0 }}</td>
+              <td class="text-end">{% if may_change %}<a class="btn btn-sm btn-outline-secondary" href="{{ row.target.get_absolute_url }}">{% trans "Selection" %}</a>{% endif %}</td>
+            </tr>
+          {% empty %}<tr><td colspan="5" class="text-secondary">{% trans "None yet" %}</td></tr>{% endfor %}
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h2 class="card-header">{% trans "Recent syncs" %}</h2>
+        <table class="table table-hover">
+          {% for job in jobs %}<tr><td><a href="{{ job.get_absolute_url }}">{{ job.created|date:"Y-m-d H:i" }}</a></td><td>{% badge job.get_status_display job.get_status_color %}</td></tr>
+          {% empty %}<tr><td class="text-secondary">{% trans "None yet" %}</td></tr>{% endfor %}
+        </table>
+      </div>
+    </div>
+    <div class="col col-12 col-lg-4">
+      <div class="card">
+        <h2 class="card-header">{% trans "Connection" %}
+          {% if may_change %}<div class="card-actions"><a class="btn btn-ghost-primary btn-sm" href="{% url 'plugins:netbox_kopexa:settings' %}"><i class="mdi mdi-cog" aria-hidden="true"></i> {% trans "Settings" %}</a></div>{% endif %}
+        </h2>
+        <table class="table attr-table">
+          <tr><th scope="row">{% trans "Status" %}</th><td>{{ connection.get_status_display }}</td></tr>
+          <tr><th scope="row">{% trans "Last full sync" %}</th><td>{{ connection.last_full|date:"Y-m-d H:i"|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Full sync" %}</th><td>{{ connection.get_interval_display }}</td></tr>
+        </table>
+      </div>
+      {% include 'netbox_kopexa/inc/help.html' %}
+      <div class="text-center text-secondary py-2">{% include 'netbox_kopexa/inc/logo.html' with height=22 %}</div>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,77 @@
+name: Release
+
+# Release Please collects what was merged in a release pull request. Merging that
+# one sets the git tag, which is the package's version, and publishes to PyPI.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # With the Kopexa Operator's token the release pull request runs its checks.
+      - uses: kopexa-grc/github-actions/github/release-please@03505e8bcb8b5f322a5cfcc3d624c69eee7bf492 # v0.0.7
+        id: release
+        with:
+          client-id: ${{ vars.KOPEXA_OPERATOR_CLIENT_ID }}
+          private-key: ${{ secrets.KOPEXA_OPERATOR_PRIVATE_KEY }}
+          config-file: release-please-config.json
+
+  build:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uv build
+      - name: The package has the version of the tag
+        run: test -f "dist/netbox_kopexa-${TAG#v}-py3-none-any.whl"
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/netbox-kopexa/
+    permissions:
+      # Trusted publishing: PyPI knows this workflow, so there is no password.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

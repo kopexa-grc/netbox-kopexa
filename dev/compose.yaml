@@ -1,0 +1,49 @@
+# A NetBox with the plugin from this folder, on http://localhost:8010 (admin / admin).
+name: netbox-kopexa
+x-netbox: &netbox
+  build:
+    context: .
+    args:
+      NETBOX: ${NETBOX:-v4.7-5.1.2}
+  depends_on: [postgres, redis]
+  env_file:
+    - path: local.env # KOPEXA_API_URL and others, see README
+      required: false
+  environment:
+    PYTHONPATH: /plugin
+    DB_HOST: postgres
+    DB_NAME: netbox
+    DB_USER: netbox
+    DB_PASSWORD: netbox
+    REDIS_HOST: redis
+    REDIS_CACHE_HOST: redis
+    REDIS_CACHE_DATABASE: 1
+    SECRET_KEY: only-for-development-only-for-development-only-for-dev
+    API_TOKEN_PEPPER_1: only-for-development-only-for-development-only-for-dev
+    ALLOWED_HOSTS: "*"
+    DEVELOPER: "true"
+    SUPERUSER_NAME: admin
+    SUPERUSER_PASSWORD: admin
+    SUPERUSER_EMAIL: admin@example.com
+    SKIP_SUPERUSER: "false"
+  volumes:
+    - ..:/plugin
+    - ./plugins.py:/etc/netbox/config/plugins.py:ro
+services:
+  netbox:
+    <<: *netbox
+    ports: ["127.0.0.1:8010:8080"]
+  worker:
+    <<: *netbox
+    command: [/opt/netbox/venv/bin/python, /opt/netbox/netbox/manage.py, rqworker]
+    depends_on: [netbox]
+    restart: on-failure
+  postgres:
+    image: postgres:18-alpine
+    environment: { POSTGRES_USER: netbox, POSTGRES_PASSWORD: netbox, POSTGRES_DB: netbox }
+    volumes: [postgres:/var/lib/postgresql]
+    healthcheck: { test: [CMD, pg_isready, -U, netbox, -h, 127.0.0.1], interval: 1s, retries: 60 }
+  redis:
+    image: valkey/valkey:9.1-alpine
+volumes:
+  postgres:

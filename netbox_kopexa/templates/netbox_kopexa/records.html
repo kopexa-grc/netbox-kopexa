@@ -1,0 +1,34 @@
+{% extends 'generic/_base.html' %}
+{% load helpers i18n %}
+{% block title %}{% trans "Assets" %}{% endblock %}
+{% block content %}
+<p class="text-secondary">{% trans "All NetBox objects that are synced to Kopexa." %}</p>
+<form class="mb-3 d-flex flex-wrap gap-2" role="search">
+  <input class="form-control w-auto" type="search" name="q" value="{{ search }}" placeholder="{% trans "Search by name" %}" aria-label="{% trans "Search by name" %}">
+  <select class="form-select no-ts w-auto" name="state" aria-label="{% trans "Status" %}">
+    <option value="">{% trans "All except disposed" %}</option>
+    {% for value, label in states.choices %}<option value="{{ value }}"{% if state == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <select class="form-select no-ts w-auto" name="type" aria-label="{% trans "Type" %}">
+    <option value="">{% trans "All types" %}</option>
+    {% for value, label in types %}<option value="{{ value }}"{% if type == value %} selected{% endif %}>{{ label|capfirst }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary">{% trans "Search" %}</button>
+</form>
+<div class="card">
+  <table class="table table-hover">
+    <thead><tr><th>{% trans "Object" %}</th><th>{% trans "Type" %}</th><th>{% trans "Kopexa space" %}</th><th>{% trans "Status" %}</th><th>{% trans "Updated" %}</th></tr></thead>
+    <tbody>
+    {% for row in page %}
+      <tr>
+        <td>{% if row.object %}<a href="{{ row.object.get_absolute_url }}">{{ row.label }}</a>{% else %}{{ row.label }}{% endif %}</td>
+        <td>{{ row.type_name|capfirst }}</td><td>{{ row.target }}</td>
+        <td>{% badge row.get_state_display row.color %}{% if row.reason %}<div class="text-danger">{{ row.reason }}</div>{% endif %}</td>
+        <td>{{ row.updated|date:"Y-m-d H:i" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="text-secondary">{% trans "None" %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include 'inc/paginator.html' %}
+{% endblock %}

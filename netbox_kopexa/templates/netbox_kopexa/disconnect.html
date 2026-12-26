@@ -1,0 +1,18 @@
+{% extends 'generic/_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Disconnect" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col col-lg-8">
+<form method="post" class="card">{% csrf_token %}
+  <div class="card-body">
+    <p>{% trans "This deletes the key and all plugin settings from NetBox. Your assets stay in Kopexa but are no longer updated." %}</p>
+    <p><strong>{% trans "If you connect a new app later, all assets will be created again as duplicates." %}</strong> {% trans "To keep your existing assets, connect the same app again." %}</p>
+    <p class="mb-0">{% blocktrans with id=connection.app_id|default:"–" %}App ID: {{ id }}. Remember to remove its key in Kopexa.{% endblocktrans %}</p>
+  </div>
+  <div class="card-footer text-end">
+    <a class="btn btn-outline-secondary" href="{% url 'plugins:netbox_kopexa:overview' %}">{% trans "Cancel" %}</a>
+    <button class="btn btn-danger">{% trans "Disconnect" %}</button>
+  </div>
+</form>
+</div></div>
+{% endblock %}

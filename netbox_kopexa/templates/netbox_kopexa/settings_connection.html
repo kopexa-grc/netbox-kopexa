@@ -1,0 +1,48 @@
+{% extends 'netbox_kopexa/settings.html' %}
+{% load helpers i18n %}
+{% block content %}
+<div class="row">
+  <div class="col col-12 col-lg-6">
+    <div class="card">
+      <h2 class="card-header">{% trans "Connection" %}</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">{% trans "Status" %}</th><td>{{ connection.get_status_display }}</td></tr>
+        <tr><th scope="row">{% trans "App ID" %}</th><td>{{ connection.app_id|placeholder }}</td></tr>
+        <tr><th scope="row">{% trans "Installation ID" %}</th><td class="text-break">{{ connection.installation_id|placeholder }}</td></tr>
+        <tr><th scope="row">{% trans "Required permission" %}</th><td>{% trans "Assets: read and write" %}</td></tr>
+        <tr><th scope="row">{% trans "Key" %}</th><td><code class="text-break">{{ fingerprint|placeholder }}</code></td></tr>
+      </table>
+      <div class="card-body form-text">{% trans "Spaces and permissions are managed in Kopexa. New permissions have to be approved there." %}</div>
+      <div class="card-footer d-flex flex-wrap gap-2">
+        {% if connection.installation_id %}<form method="post">{% csrf_token %}<button class="btn btn-primary btn-sm">{% trans "Test connection" %}</button></form>{% endif %}
+        {% if manage_link %}<a class="btn btn-outline-primary btn-sm" href="{{ manage_link }}" target="_blank" rel="noopener noreferrer"><i class="mdi mdi-open-in-new" aria-hidden="true"></i> {% trans "Open the app in Kopexa" %}</a>{% endif %}
+        <a class="btn btn-outline-danger btn-sm" href="{% url 'plugins:netbox_kopexa:disconnect' %}">{% trans "Disconnect" %}</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-header">{% trans "Troubleshooting" %}</h2>
+      <div class="card-body">
+        <h3 class="h4">{% trans "App was reinstalled" %}</h3>
+        <p>{% trans "Reinstalling creates a new installation ID. You can find it on the app's page in Kopexa." %}</p>
+        <form class="d-flex gap-2 mb-4" method="post" action="{% url 'plugins:netbox_kopexa:reinstalled' %}">{% csrf_token %}
+          <input class="form-control" name="installation_id" required aria-label="{{ form.installation_id.label }}" placeholder="{{ form.installation_id.label }}">
+          <button class="btn btn-primary flex-shrink-0">{% trans "Save" %}</button>
+        </form>
+        <h3 class="h4">{% trans "Key was lost or revoked" %}</h3>
+        <p>{% trans "Generates a new key and pauses the sync until you start it again. Your settings are kept." %}</p>
+        <form method="post" action="{% url 'plugins:netbox_kopexa:reconnect' %}">{% csrf_token %}<button class="btn btn-outline-primary">{% trans "Connect again" %}</button></form>
+      </div>
+    </div>
+  </div>
+  <div class="col col-12 col-lg-6">
+    <div class="card">
+      <h2 class="card-header">{% trans "From configuration.py" %}</h2>
+      <table class="table table-hover attr-table">
+        <tr><th scope="row">{% trans "Plugin version" %}</th><td>{{ version }}</td></tr>
+        {% for name, value in configuration %}<tr><th scope="row"><code>{{ name }}</code></th><td class="text-break">{{ value|placeholder }}</td></tr>{% endfor %}
+      </table>
+      <div class="card-body form-text">{% trans "Set in PLUGINS_CONFIG. Restart NetBox and the worker after changing these values." %}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

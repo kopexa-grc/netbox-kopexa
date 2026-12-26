@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+dist/
+.ruff_cache/
+.venv/
+dev/*.pem
+dev/local.env
+dev/compose.override.yaml

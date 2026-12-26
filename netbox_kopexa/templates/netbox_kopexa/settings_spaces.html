@@ -1,0 +1,36 @@
+{% extends 'netbox_kopexa/settings.html' %}
+{% load i18n %}
+{% block content %}
+<div class="card">
+  <h2 class="card-header">{% trans "Spaces in Kopexa" %}
+    {% if connection.installation_id %}<div class="card-actions"><a class="btn btn-ghost-primary btn-sm" href="{% url 'plugins:netbox_kopexa:spaces' %}"><i class="mdi mdi-pencil" aria-hidden="true"></i> {% trans "Select spaces" %}</a></div>{% endif %}
+  </h2>
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>{% trans "Kopexa space" %}</th><th>{% trans "What to sync" %}</th><th>{% trans "Synced" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for row in targets %}
+      <tr>
+        <td>{{ row.target.space_name }}{% if not row.target.started and connection.status == "active" %} <span class="badge text-bg-blue">{% trans "Not started" %}</span>{% endif %}{% if row.target.unreachable %}<div class="text-danger">{% blocktrans with since=row.target.unreachable|date:"Y-m-d H:i" %}No access since the last attempt on {{ since }}. Existing assets stay in Kopexa.{% endblocktrans %}</div>{% endif %}</td><td>{{ row.target.get_mode_display }}</td><td>{{ row.synced|default:0 }}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-outline-secondary" href="{{ row.target.get_absolute_url }}">{% trans "Selection" %}</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'plugins:netbox_kopexa:kinds' pk=row.target.pk %}">{% trans "Asset types by role" %}</a>
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="4" class="text-secondary">{% trans "None yet" %}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% if manage_link %}
+<div class="card">
+  <h2 class="card-header">{% trans "Add more spaces" %}</h2>
+  <div class="card-body">
+    <ol class="mb-3">
+      <li>{% trans "Open the app in Kopexa and add the space under space access." %}</li>
+      <li>{% trans "Come back here and select the space. Until then, nothing is synced to it." %}</li>
+    </ol>
+    <a class="btn btn-outline-primary" href="{{ manage_link }}" target="_blank" rel="noopener noreferrer"><i class="mdi mdi-open-in-new" aria-hidden="true"></i> {% trans "Open the app in Kopexa" %}</a>
+    <a class="btn btn-primary" href="{% url 'plugins:netbox_kopexa:spaces' %}">{% trans "Select spaces" %}</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

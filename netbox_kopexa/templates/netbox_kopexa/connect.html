@@ -1,0 +1,57 @@
+{% extends 'generic/_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Connect to Kopexa" %}{% endblock %}
+{% block controls %}<span class="text-body">{% include 'netbox_kopexa/inc/logo.html' %}</span>{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col col-lg-8">
+{% if not manifest %}
+  <div class="card"><div class="card-body">
+    <p>{% trans "NetBox generates a key pair. The private key never leaves NetBox." %}</p>
+    <form method="post">{% csrf_token %}<button class="btn btn-primary">{% trans "Connect to Kopexa" %}</button></form>
+  </div></div>
+{% else %}
+  {% if connection.records_app_id %}
+    <div class="alert alert-warning">{% blocktrans with id=connection.records_app_id %}This NetBox was previously connected to app {{ id }}. Choose “Connect an existing app” in Kopexa and select that app. A new app would create duplicates of all assets.{% endblocktrans %}</div>
+  {% endif %}
+  <div class="card">
+    <h2 class="card-header">1. {% trans "Register the app" %}</h2>
+    <div class="card-body">
+      {% if connection.app_id %}
+        <p class="mb-0"><i class="mdi mdi-check text-success"></i> {% blocktrans with id=connection.app_id %}App registered. ID: {{ id }}{% endblocktrans %}</p>
+      {% elif link %}
+        <p>{% trans "Kopexa shows you which permissions the app needs: read and write access to assets in the spaces you select. You need permission to manage apps in Kopexa." %}</p>
+        <p>{% trans "Check that Kopexa shows the same fingerprint:" %}<br><code class="text-break">{{ manifest.key.fingerprint }}</code></p>
+        <a class="btn btn-primary" href="{{ link }}" rel="noreferrer">{% trans "Continue in Kopexa" %}</a>
+        {% if not manifest.redirect_url %}<p class="form-text mt-3">{% trans "Without HTTPS, Kopexa can't redirect you back to NetBox. Enter the two IDs below when you're done." %}</p>{% endif %}
+      {% else %}
+        <p>{% trans "This setup has expired or was started in another browser." %}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="card-header">2. {% trans "Install the app" %}</h2>
+    <div class="card-body">
+      <p>{% trans "Select the spaces NetBox can write to." %}</p>
+      {% if connection.app_id and connection.installation_id %}<a class="btn btn-primary" href="{% url 'plugins:netbox_kopexa:spaces' %}">{% trans "Continue" %}</a>
+      {% elif install_link %}<a class="btn btn-primary" href="{{ install_link }}" rel="noreferrer">{% trans "Install in Kopexa" %}</a>{% endif %}
+    </div>
+  </div>
+  <details class="card"{% if not manifest.redirect_url %} open{% endif %}>
+    <summary class="card-header">{% trans "Manual setup" %}</summary>
+    <div class="card-body">
+      <p>{% trans "If someone else manages apps in Kopexa, send them these details. They need to create an app with write access to assets, add the public key and install the app." %}</p>
+      <label class="form-label">{% trans "Public key" %}</label>
+      <pre class="user-select-all">{{ public_key }}</pre>
+      <label class="form-label">{% trans "Setup URL" %}</label>
+      <pre class="user-select-all">{{ manifest.setup_url }}</pre>
+      <form method="post" action="{% url 'plugins:netbox_kopexa:manual' %}">{% csrf_token %}
+        {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label><input class="form-control" id="{{ field.id_for_label }}" name="{{ field.html_name }}" value="{{ field.value|default:'' }}" required></div>{% endfor %}
+        <button class="btn btn-primary">{% trans "Continue" %}</button>
+      </form>
+    </div>
+  </details>
+  <form method="post" class="text-end">{% csrf_token %}<button class="btn btn-link">{% trans "Start over with a new key" %}</button></form>
+{% endif %}
+{% include 'netbox_kopexa/inc/help.html' %}
+</div></div>
+{% endblock %}

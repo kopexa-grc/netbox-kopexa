@@ -1,0 +1,17 @@
+{% extends 'generic/_base.html' %}
+{% load form_helpers i18n %}
+{% block title %}{% blocktrans with space=target.space_name %}Asset types in {{ space }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col col-lg-8">
+<form method="post" class="card">{% csrf_token %}
+  <div class="card-body">
+    <p>{% trans "Choose the asset type for each device role. This applies to new assets only and can't be changed later." %}</p>
+    {% if form.fields %}{% render_form form %}{% else %}<p class="text-secondary">{% trans "No devices with a role yet." %}</p>{% endif %}
+  </div>
+  <div class="card-footer text-end">
+    <a class="btn btn-outline-secondary" href="{{ target.get_absolute_url }}">{% trans "Cancel" %}</a>
+    <button class="btn btn-primary">{% trans "Save" %}</button>
+  </div>
+</form>
+</div></div>
+{% endblock %}

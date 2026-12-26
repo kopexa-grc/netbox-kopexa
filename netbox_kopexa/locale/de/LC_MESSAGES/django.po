@@ -1,0 +1,602 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(count)s objects in %(space)s were deleted in NetBox. That's a lot, so please confirm before they are marked as disposed in Kopexa."
+msgstr "%(count)s Objekte aus %(space)s wurden in NetBox gelöscht. Das sind ungewöhnlich viele. Bitte bestätige, bevor sie in Kopexa auf „Entsorgt“ gesetzt werden."
+
+msgid "%(space)s is not synced yet. Review the selection and asset types, then start the sync."
+msgstr "%(space)s wird noch nicht synchronisiert. Prüfe Auswahl und Assetarten und starte dann den Sync."
+
+msgid "Action required"
+msgstr "Handlungsbedarf"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Add more spaces"
+msgstr "Weitere Spaces hinzufügen"
+
+msgid "All NetBox objects that are synced to Kopexa."
+msgstr "Alle NetBox-Objekte, die mit Kopexa synchronisiert werden."
+
+msgid "All except disposed"
+msgstr "Alle außer entsorgte"
+
+msgid "All types"
+msgstr "Alle Typen"
+
+msgid "App ID"
+msgstr "App-ID"
+
+msgid "App ID: %(id)s. Remember to remove its key in Kopexa."
+msgstr "App-ID: %(id)s. Denk daran, ihren Schlüssel auch in Kopexa zu entfernen."
+
+msgid "App registered. ID: %(id)s"
+msgstr "App registriert. ID: %(id)s"
+
+msgid "App was reinstalled"
+msgstr "App wurde neu installiert"
+
+msgid "Asset types by role"
+msgstr "Assetarten nach Rolle"
+
+msgid "Asset types in %(space)s"
+msgstr "Assetarten in %(space)s"
+
+msgid "Assets"
+msgstr "Assets"
+
+msgid "Assets in deselected spaces stay in Kopexa but are no longer updated."
+msgstr "Assets in abgewählten Spaces bleiben in Kopexa, werden aber nicht mehr aktualisiert."
+
+msgid "Assets: read and write"
+msgstr "Assets: Lesen und Schreiben"
+
+msgid "Being set up"
+msgstr "Wird eingerichtet"
+
+msgid "By role"
+msgstr "Nach Rolle"
+
+msgid "By tag"
+msgstr "Nach Tag"
+
+msgid "Can't decrypt the stored key. SECRET_KEY may have changed. Please reconnect."
+msgstr "Der gespeicherte Schlüssel lässt sich nicht entschlüsseln. Möglicherweise hat sich SECRET_KEY geändert. Bitte verbinde dich neu."
+
+msgid "Can't reach Kopexa. Check your network, proxy and certificates."
+msgstr "Kopexa ist nicht erreichbar. Prüfe Netzwerk, Proxy und Zertifikate."
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Changed objects"
+msgstr "Geänderte Objekte"
+
+msgid "Check that Kopexa shows the same fingerprint:"
+msgstr "Prüfe, ob Kopexa denselben Fingerabdruck anzeigt:"
+
+msgid "Choose the asset type for each device role. This applies to new assets only and can't be changed later."
+msgstr "Wähle die Assetart für jede Geräterolle. Das gilt nur für neue Assets und lässt sich später nicht ändern."
+
+msgid "Choose which status an asset gets in Kopexa for each status in NetBox."
+msgstr "Lege fest, welchen Status ein Asset in Kopexa bekommt, je nachdem, welchen Status es in NetBox hat."
+
+msgid "Come back here and select the space. Until then, nothing is synced to it."
+msgstr "Wähle den Space danach hier aus. Vorher wird nichts dorthin synchronisiert."
+
+msgid "Compares all objects and fixes any differences."
+msgstr "Vergleicht alle Objekte und behebt Abweichungen."
+
+msgid "Confirm spaces"
+msgstr "Spaces bestätigen"
+
+msgid "Confirmed. The assets will be updated with the next sync."
+msgstr "Bestätigt. Die Assets werden beim nächsten Sync aktualisiert."
+
+msgid "Connect again"
+msgstr "Neu verbinden"
+
+msgid "Connect to Kopexa"
+msgstr "Mit Kopexa verbinden"
+
+msgid "Connected to Kopexa. Make sure these are your spaces before you continue."
+msgstr "Verbindung zu Kopexa steht. Prüfe, ob das deine Spaces sind, bevor du weitermachst."
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "Connection works. Available spaces: {spaces}"
+msgstr "Verbindung funktioniert. Verfügbare Spaces: {spaces}"
+
+msgid "Continue"
+msgstr "Weiter"
+
+msgid "Continue in Kopexa"
+msgstr "Weiter in Kopexa"
+
+msgid "Currently selected"
+msgstr "Aktuell ausgewählt"
+
+msgid "Deleted in NetBox"
+msgstr "In NetBox gelöscht"
+
+msgid "Deleted objects"
+msgstr "Gelöschte Objekte"
+
+msgid "Devices, virtual machines, clusters and sites are synced to Kopexa as assets. The sync is one-way: NetBox is never changed."
+msgstr "Geräte, virtuelle Maschinen, Cluster und Standorte werden als Assets mit Kopexa synchronisiert. Der Sync läuft nur in eine Richtung, in NetBox wird nichts geändert."
+
+msgid "Digits only"
+msgstr "Nur Ziffern"
+
+msgid "Disconnect"
+msgstr "Verbindung trennen"
+
+msgid "Disconnected. Your assets are still in Kopexa."
+msgstr "Verbindung getrennt. Deine Assets sind weiterhin in Kopexa."
+
+msgid "Disposed"
+msgstr "Entsorgt"
+
+msgid "Don't change"
+msgstr "Nicht ändern"
+
+msgid "Draft"
+msgstr "Entwurf"
+
+msgid "Enter the app ID and installation ID from Kopexa."
+msgstr "Gib die App-ID und die Installations-ID aus Kopexa ein."
+
+msgid "Enter the installation ID from Kopexa."
+msgstr "Gib die Installations-ID aus Kopexa ein."
+
+msgid "Every 12 hours"
+msgstr "Alle 12 Stunden"
+
+msgid "Every 6 hours"
+msgstr "Alle 6 Stunden"
+
+msgid "Every day"
+msgstr "Jeden Tag"
+
+msgid "Every week"
+msgstr "Jede Woche"
+
+msgid "Everything"
+msgstr "Alles"
+
+msgid "Exclude roles"
+msgstr "Rollen ausschließen"
+
+msgid "First sync started."
+msgstr "Erster Sync gestartet."
+
+msgid "First sync to {space} started."
+msgstr "Erster Sync mit {space} gestartet."
+
+msgid "From configuration.py"
+msgstr "Aus configuration.py"
+
+msgid "Full sync"
+msgstr "Vollständiger Sync"
+
+msgid "Full sync started."
+msgstr "Vollständiger Sync gestartet."
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Generates a new key and pauses the sync until you start it again. Your settings are kept."
+msgstr "Erzeugt einen neuen Schlüssel und pausiert den Sync, bis du ihn wieder startest. Deine Einstellungen bleiben erhalten."
+
+msgid "Groups all synced assets under one parent asset with this name. Leave empty for no group."
+msgstr "Fasst alle synchronisierten Assets unter einem übergeordneten Asset mit diesem Namen zusammen. Leer lassen für keine Gruppe."
+
+msgid "Hardware (default)"
+msgstr "Hardware (Standard)"
+
+msgid "Help"
+msgstr "Hilfe"
+
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+msgid "If disabled, deleted objects keep their status in Kopexa. Assets are never deleted."
+msgstr "Wenn deaktiviert, behalten gelöschte Objekte in Kopexa ihren Status. Assets werden nie gelöscht."
+
+msgid "If someone else manages apps in Kopexa, send them these details. They need to create an app with write access to assets, add the public key and install the app."
+msgstr "Wenn jemand anderes die Apps in Kopexa verwaltet, schick der Person diese Angaben. Sie muss eine App mit Schreibzugriff auf Assets anlegen, den öffentlichen Schlüssel hinterlegen und die App installieren."
+
+msgid "If you connect a new app later, all assets will be created again as duplicates."
+msgstr "Wenn du später eine neue App verbindest, werden alle Assets noch einmal angelegt."
+
+msgid "Install in Kopexa"
+msgstr "In Kopexa installieren"
+
+msgid "Install the app"
+msgstr "App installieren"
+
+msgid "Installation ID"
+msgstr "Installations-ID"
+
+msgid "Invalid value for {field}."
+msgstr "Ungültiger Wert für {field}."
+
+msgid "Inventory"
+msgstr "Inventar"
+
+msgid "Inventory number {number} is already used by another asset in Kopexa."
+msgstr "Die Inventarnummer {number} ist in Kopexa schon an ein anderes Asset vergeben."
+
+msgid "Key"
+msgstr "Schlüssel"
+
+msgid "Key was lost or revoked"
+msgstr "Schlüssel verloren oder widerrufen"
+
+msgid "Kopexa"
+msgstr "Kopexa"
+
+msgid "Kopexa asset"
+msgstr "Kopexa-Asset"
+
+msgid "Kopexa assets"
+msgstr "Kopexa-Assets"
+
+msgid "Kopexa connection"
+msgstr "Kopexa-Verbindung"
+
+msgid "Kopexa connections"
+msgstr "Kopexa-Verbindungen"
+
+msgid "Kopexa developer docs"
+msgstr "Kopexa-Entwicklerdoku"
+
+msgid "Kopexa rejected the login. The app may have been uninstalled or its key revoked."
+msgstr "Die Anmeldung bei Kopexa ist fehlgeschlagen. Möglicherweise wurde die App deinstalliert oder ihr Schlüssel widerrufen."
+
+msgid "Kopexa rejected the request. See the job log for details."
+msgstr "Kopexa hat die Anfrage abgelehnt. Details stehen im Job-Log."
+
+msgid "Kopexa returned an error. The plugin will retry automatically."
+msgstr "Kopexa hat einen Fehler gemeldet. Das Plugin versucht es automatisch erneut."
+
+msgid "Kopexa shows you which permissions the app needs: read and write access to assets in the spaces you select. You need permission to manage apps in Kopexa."
+msgstr "Kopexa zeigt dir, welche Berechtigungen die App braucht: Lesen und Schreiben von Assets in den Spaces, die du auswählst. Du musst in Kopexa Apps verwalten dürfen."
+
+msgid "Kopexa space"
+msgstr "Kopexa-Space"
+
+msgid "Kopexa spaces"
+msgstr "Kopexa-Spaces"
+
+msgid "Last full sync"
+msgstr "Letzter vollständiger Sync"
+
+msgid "Leave empty for all"
+msgstr "Leer lassen für alle"
+
+msgid "Main group"
+msgstr "Hauptgruppe"
+
+msgid "Manage apps in Kopexa"
+msgstr "Apps in Kopexa verwalten"
+
+msgid "Manual setup"
+msgstr "Manuelle Einrichtung"
+
+msgid "Mark as disposed"
+msgstr "Auf „Entsorgt“ setzen"
+
+msgid "Mark deleted objects as disposed in Kopexa"
+msgstr "Gelöschte Objekte in Kopexa auf „Entsorgt“ setzen"
+
+msgid "Missing a space? Add it to the app in Kopexa and reload this page. It can take up to 30 seconds to show up."
+msgstr "Fehlt ein Space? Füge ihn in Kopexa zur App hinzu und lade diese Seite neu. Es kann bis zu 30 Sekunden dauern, bis er auftaucht."
+
+msgid "Name, asset tag, serial number, manufacturer, model, platform, location, dependencies and a link to the object. On creation also role, tenant and description. IP addresses, comments and configuration are never sent."
+msgstr "Name, Inventarnummer, Seriennummer, Hersteller, Modell, Plattform, Standort, Abhängigkeiten und ein Link zum Objekt. Beim Anlegen zusätzlich Rolle, Mandant und Beschreibung. IP-Adressen, Kommentare und Konfigurationen werden nie gesendet."
+
+msgid "NetBox generates a key pair. The private key never leaves NetBox."
+msgstr "NetBox erzeugt ein Schlüsselpaar. Der private Schlüssel verlässt NetBox nie."
+
+msgid "New installation ID"
+msgstr "Neue Installations-ID"
+
+msgid "New objects"
+msgstr "Neue Objekte"
+
+msgid "Next attempt:"
+msgstr "Nächster Versuch:"
+
+msgid "No access since the last attempt on %(since)s. Existing assets stay in Kopexa."
+msgstr "Kein Zugriff, letzter Versuch: %(since)s. Vorhandene Assets bleiben in Kopexa."
+
+msgid "No devices with a role yet."
+msgstr "Es gibt noch keine Geräte mit einer Rolle."
+
+msgid "No longer selected"
+msgstr "Nicht mehr ausgewählt"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "None yet"
+msgstr "Noch keine"
+
+msgid "Not started"
+msgstr "Nicht gestartet"
+
+msgid "Object"
+msgstr "Objekt"
+
+msgid "Only these roles"
+msgstr "Nur diese Rollen"
+
+msgid "Open the app in Kopexa"
+msgstr "App in Kopexa öffnen"
+
+msgid "Open the app in Kopexa and add the space under space access."
+msgstr "Öffne die App in Kopexa und füge den Space unter „Zugriff auf Spaces“ hinzu."
+
+msgid "Out of order"
+msgstr "Außer Betrieb"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Pending change"
+msgstr "Ausstehende Änderung"
+
+msgid "Pending changes"
+msgstr "Ausstehende Änderungen"
+
+msgid "Plugin version"
+msgstr "Plugin-Version"
+
+msgid "Public key"
+msgstr "Öffentlicher Schlüssel"
+
+msgid "Rate limit reached. The plugin will retry automatically."
+msgstr "Rate Limit erreicht. Das Plugin versucht es automatisch erneut."
+
+msgid "Recent syncs"
+msgstr "Letzte Syncs"
+
+msgid "Register the app"
+msgstr "App registrieren"
+
+msgid "Reinstalling creates a new installation ID. You can find it on the app's page in Kopexa."
+msgstr "Bei einer Neuinstallation entsteht eine neue Installations-ID. Du findest sie in Kopexa auf der Seite der App."
+
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+msgid "Rejected by Kopexa ({code})."
+msgstr "Von Kopexa abgelehnt ({code})."
+
+msgid "Report an issue"
+msgstr "Problem melden"
+
+msgid "Required permission"
+msgstr "Benötigte Berechtigung"
+
+msgid "Review the selection below, then start the sync. Nothing is sent before that."
+msgstr "Prüfe die Auswahl unten und starte dann den Sync. Vorher werden keine Daten gesendet."
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Saved. Applies from the next sync."
+msgstr "Gespeichert. Gilt ab dem nächsten Sync."
+
+msgid "Saved. Applies to new assets."
+msgstr "Gespeichert. Gilt für neue Assets."
+
+msgid "Saved. Check your spaces."
+msgstr "Gespeichert. Prüfe deine Spaces."
+
+msgid "Saving starts a full sync and applies the changes to all existing objects."
+msgstr "Beim Speichern startet ein vollständiger Sync, der die Änderungen auf alle vorhandenen Objekte anwendet."
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search by name"
+msgstr "Nach Namen suchen"
+
+msgid "Select at least one."
+msgstr "Wähle mindestens einen Eintrag aus."
+
+msgid "Select spaces"
+msgstr "Spaces auswählen"
+
+msgid "Select the spaces NetBox can write to."
+msgstr "Wähle die Spaces aus, in die NetBox schreiben darf."
+
+msgid "Select what to sync to the new space, then start the sync."
+msgstr "Wähle aus, was in den neuen Space synchronisiert wird, und starte dann den Sync."
+
+msgid "Selection"
+msgstr "Auswahl"
+
+msgid "Set in PLUGINS_CONFIG. Restart NetBox and the worker after changing these values."
+msgstr "Wird in PLUGINS_CONFIG gesetzt. Nach Änderungen müssen NetBox und der Worker neu gestartet werden."
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+msgid "Setup"
+msgstr "Einrichtung"
+
+msgid "Setup URL"
+msgstr "Setup-URL"
+
+msgid "Setup is not complete."
+msgstr "Die Einrichtung ist noch nicht abgeschlossen."
+
+msgid "Sites"
+msgstr "Standorte"
+
+msgid "Sites, locations and clusters are included if they contain selected objects. Planned objects are only synced if “Planned” is mapped under Status."
+msgstr "Standorte, Lokationen und Cluster werden mitsynchronisiert, wenn sie ausgewählte Objekte enthalten. Geplante Objekte werden nur synchronisiert, wenn „Geplant“ unter „Status“ zugeordnet ist."
+
+msgid "Spaces"
+msgstr "Spaces"
+
+msgid "Spaces and permissions are managed in Kopexa. New permissions have to be approved there."
+msgstr "Spaces und Berechtigungen verwaltest du in Kopexa. Neue Berechtigungen müssen dort bestätigt werden."
+
+msgid "Spaces in Kopexa"
+msgstr "Spaces in Kopexa"
+
+msgid "Start over with a new key"
+msgstr "Mit neuem Schlüssel neu starten"
+
+msgid "Start sync"
+msgstr "Sync starten"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status mapping"
+msgstr "Status-Zuordnung"
+
+msgid "Sync immediately"
+msgstr "Sofort synchronisieren"
+
+msgid "Sync is disabled because ISOLATED_DEPLOYMENT is set."
+msgstr "Der Sync ist deaktiviert, weil ISOLATED_DEPLOYMENT gesetzt ist."
+
+msgid "Sync now"
+msgstr "Jetzt synchronisieren"
+
+msgid "Sync your inventory to Kopexa"
+msgstr "Synchronisiere dein Inventar mit Kopexa"
+
+msgid "Synced"
+msgstr "Synchronisiert"
+
+msgid "Synced within about a minute. If disabled, with the next full sync."
+msgstr "Wird innerhalb von etwa einer Minute synchronisiert. Wenn deaktiviert, beim nächsten vollständigen Sync."
+
+msgid "Syncs devices, virtual machines, clusters and sites to Kopexa"
+msgstr "Synchronisiert Geräte, virtuelle Maschinen, Cluster und Standorte mit Kopexa"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "Tenants"
+msgstr "Mandanten"
+
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+msgid "The app doesn't have access to any space. Add one in Kopexa."
+msgstr "Die App hat auf keinen Space Zugriff. Füge in Kopexa einen hinzu."
+
+msgid "The app has access to these spaces. Select the ones you want to sync to."
+msgstr "Die App hat Zugriff auf diese Spaces. Wähle aus, mit welchen du synchronisieren willst."
+
+msgid "The app is missing write access to assets. Approve the permission in Kopexa."
+msgstr "Der App fehlt der Schreibzugriff auf Assets. Bestätige die Berechtigung in Kopexa."
+
+msgid "The app no longer has access to one of the spaces."
+msgstr "Die App hat auf einen der Spaces keinen Zugriff mehr."
+
+msgid "The asset has a different type in Kopexa. Asset types can't be changed."
+msgstr "Das Asset hat in Kopexa eine andere Assetart. Assetarten lassen sich nachträglich nicht ändern."
+
+msgid "The deleted objects will be marked as disposed."
+msgstr "Die gelöschten Objekte werden auf „Entsorgt“ gesetzt."
+
+msgid "The last sync failed."
+msgstr "Der letzte Sync ist fehlgeschlagen."
+
+msgid "The number of deleted objects has changed. Please check again."
+msgstr "Die Anzahl der gelöschten Objekte hat sich geändert. Bitte prüfe sie noch einmal."
+
+msgid "The object was sent twice in the same sync."
+msgstr "Das Objekt wurde im selben Sync zweimal gesendet."
+
+msgid "The plugin is disabled in configuration.py. No data is sent."
+msgstr "Das Plugin ist in configuration.py deaktiviert. Es werden keine Daten gesendet."
+
+msgid "The plugin is not configured correctly. See the NetBox log for details."
+msgstr "Das Plugin ist nicht richtig konfiguriert. Details stehen im NetBox-Log."
+
+msgid "The server clock is wrong. Login to Kopexa fails until it is corrected."
+msgstr "Die Uhrzeit des Servers stimmt nicht. Bis sie korrigiert ist, schlägt die Anmeldung bei Kopexa fehl."
+
+msgid "The status is only updated when it changes in NetBox. Until then, manual changes in Kopexa are kept."
+msgstr "Der Status wird nur aktualisiert, wenn er sich in NetBox ändert. Bis dahin bleiben manuelle Änderungen in Kopexa erhalten."
+
+msgid "The sync failed. See the job log for details."
+msgstr "Der Sync ist fehlgeschlagen. Details stehen im Job-Log."
+
+msgid "This NetBox was previously connected to app %(id)s. Choose “Connect an existing app” in Kopexa and select that app. A new app would create duplicates of all assets."
+msgstr "Diese NetBox-Instanz war mit der App %(id)s verbunden. Wähle in Kopexa „Bestehende App verbinden“ und dann diese App. Mit einer neuen App würden alle Assets doppelt angelegt."
+
+msgid "This deletes the key and all plugin settings from NetBox. Your assets stay in Kopexa but are no longer updated."
+msgstr "Dadurch werden der Schlüssel und alle Plugin-Einstellungen in NetBox gelöscht. Deine Assets bleiben in Kopexa, werden aber nicht mehr aktualisiert."
+
+msgid "This inventory number is already used by another asset in Kopexa."
+msgstr "Diese Inventarnummer ist in Kopexa schon an ein anderes Asset vergeben."
+
+msgid "This link doesn't match a setup started in this browser. Please start again."
+msgstr "Dieser Link gehört zu keiner Einrichtung aus diesem Browser. Bitte starte noch einmal."
+
+msgid "This setup has expired or was started in another browser."
+msgstr "Diese Einrichtung ist abgelaufen oder wurde in einem anderen Browser gestartet."
+
+msgid "This status change is not allowed in Kopexa."
+msgstr "Diese Statusänderung ist in Kopexa nicht erlaubt."
+
+msgid "To keep your existing assets, connect the same app again."
+msgstr "Um deine vorhandenen Assets weiterzuverwenden, verbinde wieder dieselbe App."
+
+msgid "Troubleshooting"
+msgstr "Probleme beheben"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Updated"
+msgstr "Aktualisiert"
+
+msgid "Use suggested mapping"
+msgstr "Vorschlag übernehmen"
+
+msgid "Used with “By role”. Includes child roles."
+msgstr "Gilt bei „Nach Rolle“. Untergeordnete Rollen sind enthalten."
+
+msgid "Used with “By tag”. Objects need at least one of these tags."
+msgstr "Gilt bei „Nach Tag“. Objekte brauchen mindestens einen dieser Tags."
+
+msgid "Used with “Everything” and “By tag”."
+msgstr "Gilt bei „Alles“ und „Nach Tag“."
+
+msgid "View"
+msgstr "Ansehen"
+
+msgid "Waiting for Kopexa"
+msgstr "Wartet auf Kopexa"
+
+msgid "What data is sent"
+msgstr "Welche Daten gesendet werden"
+
+msgid "What to sync"
+msgstr "Was synchronisiert wird"
+
+msgid "With “Don't change”, new planned devices and VMs are not synced."
+msgstr "Bei „Nicht ändern“ werden neue geplante Geräte und VMs nicht synchronisiert."
+
+msgid "Without HTTPS, Kopexa can't redirect you back to NetBox. Enter the two IDs below when you're done."
+msgstr "Ohne HTTPS kann Kopexa dich nicht zu NetBox zurückleiten. Trag die beiden IDs danach unten ein."
+
+msgid "“Draft” doesn't reset assets that are already active in Kopexa."
+msgstr "„Entwurf“ setzt Assets nicht zurück, die in Kopexa bereits aktiv sind."

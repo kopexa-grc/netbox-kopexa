@@ -1,0 +1,30 @@
+{% extends 'generic/_base.html' %}
+{% load form_helpers i18n %}
+{% block title %}{{ target.space_name }}{% endblock %}
+{% block controls %}<a class="btn btn-outline-secondary" href="{% url 'plugins:netbox_kopexa:kinds' pk=target.pk %}">{% trans "Asset types by role" %}</a>{% endblock %}
+{% block content %}
+{% if not target.started and target.connection.status == "active" %}{% include 'netbox_kopexa/inc/waiting.html' %}{% endif %}
+<div class="row">
+  <div class="col col-lg-8">
+    <form method="post" class="card">{% csrf_token %}
+      <h2 class="card-header">{% trans "What to sync" %}</h2>
+      <div class="card-body">{% render_form form %}</div>
+      <div class="card-footer text-end">
+        <a class="btn btn-outline-secondary" href="{% url 'plugins:netbox_kopexa:overview' %}">{% trans "Cancel" %}</a>
+        <button class="btn btn-primary">{% trans "Save" %}</button>
+      </div>
+    </form>
+  </div>
+  <div class="col col-lg-4">
+    <div class="card">
+      <h2 class="card-header">{% trans "Currently selected" %}</h2>
+      <table class="table">{% for name, count in preview %}<tr><td>{{ name|capfirst }}</td><td class="text-end">{{ count }}</td></tr>{% endfor %}</table>
+      <div class="card-body form-text">{% trans "Sites, locations and clusters are included if they contain selected objects. Planned objects are only synced if “Planned” is mapped under Status." %}</div>
+    </div>
+    <div class="card">
+      <h2 class="card-header">{% trans "What data is sent" %}</h2>
+      <div class="card-body">{% trans "Name, asset tag, serial number, manufacturer, model, platform, location, dependencies and a link to the object. On creation also role, tenant and description. IP addresses, comments and configuration are never sent." %}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

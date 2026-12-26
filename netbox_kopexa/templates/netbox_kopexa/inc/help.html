@@ -1,0 +1,9 @@
+{% load i18n %}
+<div class="card">
+  <h2 class="card-header">{% trans "Help" %}</h2>
+  <div class="list-group list-group-flush">
+    <a class="list-group-item list-group-item-action" href="{{ links.DOCS }}" target="_blank" rel="noopener"><i class="mdi mdi-book-open-variant" aria-hidden="true"></i> {% trans "Kopexa developer docs" %}</a>
+    <a class="list-group-item list-group-item-action" href="{{ links.APPS }}" target="_blank" rel="noopener"><i class="mdi mdi-apps" aria-hidden="true"></i> {% trans "Manage apps in Kopexa" %}</a>
+    <a class="list-group-item list-group-item-action" href="{{ links.ISSUES }}" target="_blank" rel="noopener"><i class="mdi mdi-bug-outline" aria-hidden="true"></i> {% trans "Report an issue" %}</a>
+  </div>
+</div>

@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # a pull request is checked out merged into its base
+          persist-credentials: false
+      - id: files
+        name: Is anything but documentation changed?
+        # Only what is listed here goes untested. A release pull request changes
+        # the changelog and the manifest; its code was tested on main, and is again
+        # before it is published.
+        run: |
+          files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          echo "$files"
+          if grep -qvE '^([^/]+\.md|LICENSE|\.release-please-manifest\.json|\.github/(ISSUE_TEMPLATE/.*|pull_request_template\.md))$' <<< "$files"; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  lint:
+    needs: changes
+    if: ${{ needs.changes.outputs.code == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uvx ruff@0.14.10 format --check
+      - run: uvx ruff@0.14.10 check
+      - name: Every text is translated and the .mo files are current
+        run: |
+          python3 scripts/messages.py
+          python3 scripts/messages.py --check
+          git diff --exit-code
+      - run: uv build
+      - name: Only the plugin is in the archives
+        run: |
+          ! tar tzf dist/*.tar.gz | grep -vE '^[^/]+/(netbox_kopexa/.*|README\.md|LICENSE|PKG-INFO|pyproject\.toml|\.gitignore)$'
+          python3 -m zipfile -l dist/*.whl | grep -q 'locale/de/LC_MESSAGES/django.mo'
+      - name: Workflows
+        run: uvx zizmor==1.16.3 --offline .github/workflows
+
+  test:
+    needs: changes
+    if: ${{ needs.changes.outputs.code == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        netbox: [v4.5-4.0.2, v4.6-5.0.2, v4.7-5.1.2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: dev/test.sh "$NETBOX"
+        env:
+          NETBOX: ${{ matrix.netbox }}
+
+  passed:
+    if: always()
+    needs: [changes, lint, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Everything passed, or there was only documentation
+        run: |
+          case "$RESULTS" in
+            "success true success success" | "success false skipped skipped") ;;
+            *) echo "$RESULTS"; exit 1 ;;
+          esac
+        env:
+          RESULTS: ${{ needs.changes.result }} ${{ needs.changes.outputs.code }} ${{ needs.lint.result }} ${{ needs.test.result }}

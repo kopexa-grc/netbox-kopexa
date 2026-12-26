@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "netbox-kopexa"
+dynamic = ["version"]
+description = "Syncs devices, virtual machines, clusters and sites from NetBox to Kopexa"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Kopexa GmbH" }]
+requires-python = ">=3.12"
+dependencies = ["kopexa>=0.2.0,<0.3", "cryptography>=43"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Django",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3 :: Only",
+  "Private :: Do Not Upload",
+]
+
+[project.urls]
+Source = "https://github.com/kopexa-grc/netbox-kopexa"
+
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.1.0.dev0"
+
+[tool.hatch.build.targets.sdist]
+include = ["/netbox_kopexa", "/README.md", "/LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["netbox_kopexa"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["netbox_kopexa/migrations", "dev"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S"]

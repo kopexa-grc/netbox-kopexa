@@ -1,0 +1,29 @@
+{% extends 'generic/_base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Select spaces" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col col-lg-8">
+<form class="card" method="post">{% csrf_token %}
+  <div class="card-body">
+    {% if empty %}
+      <p>{% trans "The app doesn't have access to any space. Add one in Kopexa." %}</p>
+    {% else %}
+      {% if connection.status == "active" %}<p>{% trans "The app has access to these spaces. Select the ones you want to sync to." %}</p>
+      {% else %}<p>{% trans "Connected to Kopexa. Make sure these are your spaces before you continue." %}</p>{% endif %}
+      {{ form.spaces.errors }}
+      {% for box in form.spaces %}
+        <label class="form-check"><input class="form-check-input" type="checkbox" name="{{ box.data.name }}" value="{{ box.data.value }}"{% if box.data.selected %} checked{% endif %}> <span class="form-check-label">{{ box.choice_label }}</span></label>
+      {% endfor %}
+      <p class="form-text">{% trans "Assets in deselected spaces stay in Kopexa but are no longer updated." %}</p>
+    {% endif %}
+    {% if manage_link %}
+      <p class="form-text mb-0">{% trans "Missing a space? Add it to the app in Kopexa and reload this page. It can take up to 30 seconds to show up." %} <a href="{{ manage_link }}" target="_blank" rel="noopener noreferrer">{% trans "Open the app in Kopexa" %}</a></p>
+    {% endif %}
+  </div>
+  <div class="card-footer text-end">
+    <a class="btn btn-outline-secondary" href="{% url 'plugins:netbox_kopexa:overview' %}">{% trans "Cancel" %}</a>
+    {% if not empty %}<button class="btn btn-primary">{% if connection.status == "active" %}{% trans "Save" %}{% else %}{% trans "Confirm spaces" %}{% endif %}</button>{% endif %}
+  </div>
+</form>
+</div></div>
+{% endblock %}

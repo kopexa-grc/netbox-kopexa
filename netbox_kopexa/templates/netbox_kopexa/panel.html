@@ -1,0 +1,7 @@
+{% load helpers i18n %}
+<div class="card">
+  <h2 class="card-header">Kopexa</h2>
+  <table class="table">
+    {% for row in rows %}<tr><td>{{ row.target }}</td><td>{% badge row.get_state_display row.color %}{% if row.reason %}<div class="text-danger">{{ row.reason }}</div>{% endif %}</td></tr>{% endfor %}
+  </table>
+</div>
