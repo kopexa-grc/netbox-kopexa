@@ -17,11 +17,13 @@ classifiers = [
   "Framework :: Django",
   "Intended Audience :: System Administrators",
   "Programming Language :: Python :: 3 :: Only",
-  "Private :: Do Not Upload",
 ]
 
 [project.urls]
+Documentation = "https://developers.kopexa.com/"
 Source = "https://github.com/kopexa-grc/netbox-kopexa"
+Issues = "https://github.com/kopexa-grc/netbox-kopexa/issues"
+Changelog = "https://github.com/kopexa-grc/netbox-kopexa/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 source = "vcs"

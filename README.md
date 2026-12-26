@@ -24,19 +24,21 @@ flowchart LR
 
 ## Install
 
+> **Note:** Connecting requires app registration links, which are coming to Kopexa with its next
+> release. Until then you can install the plugin, but not connect it.
+
 | Plugin | NetBox | Python |
 |---|---|---|
 | 0.1 | 4.5 to 4.7 | 3.12 or newer |
 
-1. Install the plugin in NetBox's virtual environment. It is not on PyPI yet, so install it
-   from GitHub:
+1. Install the plugin in NetBox's virtual environment:
 
    ```bash
-   pip install git+https://github.com/kopexa-grc/netbox-kopexa
+   pip install netbox-kopexa
    ```
 
-   Add the same line without `pip install` to `local_requirements.txt`, so that it is kept
-   when you upgrade NetBox.
+   Add `netbox-kopexa` to `local_requirements.txt`, so that it is kept when you upgrade
+   NetBox.
 
 2. Enable it in `configuration.py`:
 
@@ -182,7 +184,7 @@ python manage.py migrate netbox_kopexa zero
 [Manage apps in Kopexa](https://developers.kopexa.com/apps/installed-apps/)
 
 Bugs and ideas: [issues](https://github.com/kopexa-grc/netbox-kopexa/issues). Security
-problems: [SECURITY.md](SECURITY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+problems: [SECURITY.md](https://github.com/kopexa-grc/netbox-kopexa/blob/main/SECURITY.md). Contributing: [CONTRIBUTING.md](https://github.com/kopexa-grc/netbox-kopexa/blob/main/CONTRIBUTING.md).
 
 This project is not affiliated with or endorsed by NetBox Labs. License:
-[Apache-2.0](LICENSE).
+[Apache-2.0](https://github.com/kopexa-grc/netbox-kopexa/blob/main/LICENSE).
