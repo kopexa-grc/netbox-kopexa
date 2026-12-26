@@ -21,7 +21,16 @@ from .models import Connection, PendingChange, SyncRecord, Target
 
 STATE = "netbox_kopexa_state"
 INSTALLING = "netbox_kopexa_installing"
+LOGO = "https://raw.githubusercontent.com/kopexa-grc/netbox-kopexa/main/.github/assets/app-logo.png"
 VALID = 60 * 60
+
+
+class Manifest(kopexa.AppManifest):
+    """With a logo, which the SDK does not know yet. Kopexa loads it once, when the app
+    is registered, and goes on without it if that fails."""
+
+    def to_dict(self) -> dict:
+        return {**super().to_dict(), "logo_url": LOGO}
 
 
 def _absolute(request, name: str) -> str:
@@ -62,7 +71,7 @@ def manifest(request, connection) -> kopexa.AppManifest:
     parts = urlsplit(redirect)
     # Kopexa returns to https only, or to this very machine.
     returns = parts.scheme == "https" or parts.hostname in ("localhost", "127.0.0.1")
-    return kopexa.AppManifest(
+    return Manifest(
         name=f"NetBox {host}"[:34].rstrip(".- "),
         description="Syncs devices, virtual machines, clusters and sites from NetBox.",
         permissions={"assets": "write"},
