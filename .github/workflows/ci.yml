@@ -30,7 +30,9 @@ jobs:
         # the changelog and the manifest; its code was tested on main, and is again
         # before it is published.
         run: |
-          files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          # The first commit has nothing before it: compare it with an empty tree.
+          base=$(git rev-parse --quiet --verify HEAD^1 || git hash-object -t tree /dev/null)
+          files=$(git diff --name-only --no-renames "$base" HEAD)
           echo "$files"
           if grep -qvE '^([^/]+\.md|LICENSE|\.release-please-manifest\.json|\.github/(ISSUE_TEMPLATE/.*|pull_request_template\.md))$' <<< "$files"; then
             echo "code=true" >> "$GITHUB_OUTPUT"
