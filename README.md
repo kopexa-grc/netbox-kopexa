@@ -59,8 +59,10 @@ The sync runs in the background worker (`manage.py rqworker`). For netbox-docker
 
 1. Open **Kopexa → Overview** and click **Connect to Kopexa**.
 2. In Kopexa, review the permissions, register the app and select the spaces it can access.
-3. Back in NetBox, set the **asset types by role**. An asset's type can't be changed later.
-4. Review the selection and start the sync. Nothing is sent before that.
+3. Back in NetBox, select the spaces to sync to.
+4. On the overview, click **Asset types by role** and check the types. An asset's type can't be
+   changed later.
+5. Review the selection and start the sync. Nothing is sent before that.
 
 NetBox generates the key pair. The private key never leaves NetBox and is encrypted with
 `SECRET_KEY`.

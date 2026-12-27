@@ -71,6 +71,8 @@ class SetupTest(ViewCase):
             self.client.post(url("spaces"), {"spaces": ["spaces/s"]})
         self.assertEqual(Target.objects.get().space_name, "ISMS")
         self.assertEqual(Connection.objects.get().status, "new", "nothing is sent before the start")
+        kinds = url("kinds", pk=Target.objects.get().pk)
+        self.assertContains(self.client.get(url("overview")), kinds)
         with mock.patch("netbox_kopexa.views.queue") as queue:
             self.client.post(url("start"))
             queue.assert_called_once()
@@ -150,6 +152,11 @@ class ActiveTest(ViewCase):
         self.assertRedirects(response, url("target", pk=new.pk))
         self.assertFalse(new.started, "first a person looks at the selection")
         self.assertIn("New is not synced yet", self.text(self.client.get(url("overview"))))
+        self.assertContains(self.client.get(url("overview")), url("kinds", pk=new.pk))
+        Connection.objects.update(status="new")
+        html = self.text(self.client.get(url("overview")))
+        self.assertIn("Asset types in New", html, "with several spaces each has its button")
+        Connection.objects.update(status="active")
         with mock.patch("netbox_kopexa.views.queue") as queue:
             self.client.post(url("start_target", pk=new.pk))
             queue.assert_called_once()
