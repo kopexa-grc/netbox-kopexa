@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.1.1...v0.1.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* link to the plugin's own documentation ([#8](https://github.com/kopexa-grc/netbox-kopexa/issues/8)) ([e764c60](https://github.com/kopexa-grc/netbox-kopexa/commit/e764c60d3ffae7ccec8bfbc6b7459a8ddf8fb6aa))
+
 ## [0.1.1](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.1.0...v0.1.1) (2026-12-27)
 
 
