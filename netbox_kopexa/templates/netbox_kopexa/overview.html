@@ -33,13 +33,14 @@
     </div>
   {% endif %}
   {% if connection.status == "new" %}
-    <div class="alert alert-info d-flex align-items-center gap-3">
+    <div class="alert alert-info d-flex flex-wrap align-items-center gap-3">
       <div class="flex-fill">
-        {% if targets %}{% trans "Review the selection below, then start the sync. Nothing is sent before that." %}
+        {% if targets %}{% trans "Review the selection and asset types, then start the sync. An asset's type can't be changed later. Nothing is sent before that." %}
         {% else %}{% trans "Setup is not complete." %}{% endif %}
       </div>
       {% if may_change %}
         {% if targets %}
+          {% for item in targets %}<a class="btn btn-outline-primary" href="{% url 'plugins:netbox_kopexa:kinds' pk=item.target.pk %}">{% if targets|length == 1 %}{% trans "Asset types by role" %}{% else %}{% blocktrans with space=item.target.space_name %}Asset types in {{ space }}{% endblocktrans %}{% endif %}</a>{% endfor %}
           <form method="post" action="{% url 'plugins:netbox_kopexa:start' %}">{% csrf_token %}<button class="btn btn-primary">{% trans "Start sync" %}</button></form>
         {% else %}
           <a class="btn btn-primary" href="{% url 'plugins:netbox_kopexa:connect' %}">{% trans "Continue" %}</a>

@@ -4,8 +4,8 @@ msgstr "Content-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plura
 msgid "%(count)s objects in %(space)s were deleted in NetBox. That's a lot, so please confirm before they are marked as disposed in Kopexa."
 msgstr "%(count)s Objekte aus %(space)s wurden in NetBox gelöscht. Das sind ungewöhnlich viele. Bitte bestätige, bevor sie in Kopexa auf „Entsorgt“ gesetzt werden."
 
-msgid "%(space)s is not synced yet. Review the selection and asset types, then start the sync."
-msgstr "%(space)s wird noch nicht synchronisiert. Prüfe Auswahl und Assetarten und starte dann den Sync."
+msgid "%(space)s is not synced yet. Review the selection and asset types, then start the sync. An asset's type can't be changed later."
+msgstr "%(space)s wird noch nicht synchronisiert. Prüfe Auswahl und Assetarten und starte dann den Sync. Die Art eines Assets lässt sich später nicht ändern."
 
 msgid "Action required"
 msgstr "Handlungsbedarf"
@@ -382,8 +382,8 @@ msgstr "Problem melden"
 msgid "Required permission"
 msgstr "Benötigte Berechtigung"
 
-msgid "Review the selection below, then start the sync. Nothing is sent before that."
-msgstr "Prüfe die Auswahl unten und starte dann den Sync. Vorher werden keine Daten gesendet."
+msgid "Review the selection and asset types, then start the sync. An asset's type can't be changed later. Nothing is sent before that."
+msgstr "Prüfe Auswahl und Assetarten und starte dann den Sync. Die Art eines Assets lässt sich später nicht ändern. Vorher werden keine Daten gesendet."
 
 msgid "Save"
 msgstr "Speichern"
