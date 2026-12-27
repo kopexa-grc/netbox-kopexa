@@ -5,6 +5,8 @@
 
 # NetBox plugin for Kopexa
 
+**[Documentation](https://developers.kopexa.com/integrations/netbox/)**
+
 Syncs your [NetBox](https://github.com/netbox-community/netbox) inventory to
 [Kopexa](https://kopexa.com): devices, virtual machines, clusters, sites and locations
 become assets.
@@ -23,9 +25,6 @@ flowchart LR
 ```
 
 ## Install
-
-> **Note:** Connecting requires app registration links, which are coming to Kopexa with its next
-> release. Until then you can install the plugin, but not connect it.
 
 | Plugin | NetBox | Python |
 |---|---|---|
@@ -182,7 +181,7 @@ python manage.py migrate netbox_kopexa zero
 
 ## Help
 
-[Kopexa developer docs](https://developers.kopexa.com/) ·
+[Documentation](https://developers.kopexa.com/integrations/netbox/) ·
 [Manage apps in Kopexa](https://developers.kopexa.com/apps/installed-apps/)
 
 Bugs and ideas: [issues](https://github.com/kopexa-grc/netbox-kopexa/issues). Security

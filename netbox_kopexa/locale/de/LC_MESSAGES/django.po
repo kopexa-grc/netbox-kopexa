@@ -250,9 +250,6 @@ msgstr "Kopexa-Verbindung"
 msgid "Kopexa connections"
 msgstr "Kopexa-Verbindungen"
 
-msgid "Kopexa developer docs"
-msgstr "Kopexa-Entwicklerdoku"
-
 msgid "Kopexa rejected the login. The app may have been uninstalled or its key revoked."
 msgstr "Die Anmeldung bei Kopexa ist fehlgeschlagen. Möglicherweise wurde die App deinstalliert oder ihr Schlüssel widerrufen."
 
@@ -351,6 +348,9 @@ msgstr "Ausstehende Änderung"
 
 msgid "Pending changes"
 msgstr "Ausstehende Änderungen"
+
+msgid "Plugin documentation"
+msgstr "Dokumentation zum Plugin"
 
 msgid "Plugin version"
 msgstr "Plugin-Version"

@@ -13,14 +13,14 @@ authors = [{ name = "Kopexa GmbH" }]
 requires-python = ">=3.12"
 dependencies = ["kopexa>=0.3.0,<0.4", "cryptography>=43"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Framework :: Django",
   "Intended Audience :: System Administrators",
   "Programming Language :: Python :: 3 :: Only",
 ]
 
 [project.urls]
-Documentation = "https://developers.kopexa.com/"
+Documentation = "https://developers.kopexa.com/integrations/netbox/"
 Source = "https://github.com/kopexa-grc/netbox-kopexa"
 Issues = "https://github.com/kopexa-grc/netbox-kopexa/issues"
 Changelog = "https://github.com/kopexa-grc/netbox-kopexa/blob/main/CHANGELOG.md"
