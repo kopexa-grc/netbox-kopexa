@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.1.0...v0.1.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* point to the asset types before the first sync ([#6](https://github.com/kopexa-grc/netbox-kopexa/issues/6)) ([ee35e1b](https://github.com/kopexa-grc/netbox-kopexa/commit/ee35e1b0242944e6d07a14a9388b420864b4aaef))
+
 ## 0.1.0 (2026-12-26)
 
 
