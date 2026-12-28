@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.1.2...v0.2.0) (2026-12-28)
+
+
+### Features
+
+* Kopexa confirms who sets up the connection ([#10](https://github.com/kopexa-grc/netbox-kopexa/issues/10)) ([80ca5e7](https://github.com/kopexa-grc/netbox-kopexa/commit/80ca5e7babfec823a094dfc2b86b539cf00014fe))
+
 ## [0.1.2](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.1.1...v0.1.2) (2026-12-27)
 
 
