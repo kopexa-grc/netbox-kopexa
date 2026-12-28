@@ -64,6 +64,14 @@ class Page(AccessMixin, View):
             return redirect(OVERVIEW)
         return super().dispatch(request, *args, **kwargs)
 
+    def setup_confirmed(self, request) -> bool:
+        """A connection being set up belongs to the session that Kopexa confirmed."""
+        if self.connection.status != Connection.Status.NEW or connect.confirmed(request, self.connection):
+            return True
+        if self.connection.app_id and self.connection.installation_id:
+            messages.info(request, _("Your setup session has expired. Open Kopexa again to continue."))
+        return False
+
 
 class Overview(Page):
     permission = "netbox_kopexa.view_connection"
@@ -112,7 +120,7 @@ class Connect(Page):
             link=link,
             manifest=manifest,
             public_key=json.dumps(connection.public_key, indent=2) if connection else "",
-            install_link=connect.install_link(connection) if connection and connection.app_id else None,
+            confirmed=bool(connection) and connect.confirmed(request, connection),
             form=ManualForm(
                 initial={
                     "app_id": connection.app_id or connection.records_app_id,
@@ -142,7 +150,9 @@ class Registered(Page):
             messages.error(
                 request, _("This link doesn't match a setup started in this browser. Please start again.")
             )
-            return redirect("plugins:netbox_kopexa:connect")
+        except (kopexa.KopexaError, crypto.Unreadable) as error:
+            messages.error(request, client.explain(error))
+        return redirect("plugins:netbox_kopexa:connect")
 
 
 class Installed(Page):
@@ -154,13 +164,39 @@ class Installed(Page):
             # taken over; new spaces wait for a person to choose them.
             return redirect("plugins:netbox_kopexa:spaces")
         try:
-            connect.installed(request, self.connection)
-        except kopexa.InvalidInputError:
-            messages.error(
-                request, _("This link doesn't match a setup started in this browser. Please start again.")
-            )
+            link = connect.installed(request, self.connection)
+        except Exception as error:
+            # Never back to Kopexa from here: that could go on forever.
+            messages.error(request, self.explain(error))
+            response = redirect("plugins:netbox_kopexa:connect")
+        else:
+            response = HttpResponseRedirect(link) if link else redirect("plugins:netbox_kopexa:spaces")
+        response["Referrer-Policy"] = "no-referrer"
+        return response
+
+    def explain(self, error):
+        if isinstance(error, kopexa.InvalidInputError):
+            return _("This link doesn't match a setup started in this browser. Please try again.")
+        if isinstance(error, kopexa.SetupRefusedError):
+            return _("Kopexa couldn't confirm the setup. The link may have expired. Please try again.")
+        if isinstance(error, kopexa.SetupUnavailableError):
+            return _("Kopexa can't confirm the setup right now. Please try again in a few minutes.")
+        return client.explain(error)
+
+
+class Install(Page):
+    """To Kopexa, to install the app or to confirm who is asking."""
+
+    need = "new"
+
+    def get(self, request):
+        if not self.connection.app_id:
             return redirect("plugins:netbox_kopexa:connect")
-        return redirect("plugins:netbox_kopexa:spaces")
+        try:
+            return HttpResponseRedirect(client.setup(request, self.connection).start())
+        except (kopexa.KopexaError, crypto.Unreadable) as error:
+            messages.error(request, client.explain(error))
+            return redirect("plugins:netbox_kopexa:connect")
 
 
 class Manual(Page):
@@ -176,6 +212,7 @@ class Manual(Page):
         self.connection.app_id = form.cleaned_data["app_id"]
         self.connection.installation_id = form.cleaned_data["installation_id"]
         self.connection.save(update_fields=["app_id", "installation_id"])
+        connect.confirm(request, self.connection)
         return redirect("plugins:netbox_kopexa:spaces")
 
 
@@ -185,7 +222,7 @@ class Spaces(Page):
     need = "any"
 
     def load(self, request):
-        if not self.connection.app_id or not self.connection.installation_id:
+        if not self.setup_confirmed(request):
             return None
         try:
             return connect.spaces(self.connection)
@@ -236,8 +273,7 @@ class Start(Page):
     need = "new"
 
     def post(self, request):
-        connection = self.connection
-        if not (connection.app_id and connection.installation_id and connection.targets.exists()):
+        if not self.setup_confirmed(request) or not self.connection.targets.exists():
             return redirect("plugins:netbox_kopexa:connect")
         connect.start(self.connection)
         queue()
@@ -365,6 +401,7 @@ class Reinstalled(Page):
         except Exception as error:
             messages.error(request, client.explain(error))
             return redirect(CONNECTION)
+        connect.confirm(request, self.connection)
         if self.connection.status == Connection.Status.ACTIVE:
             queue()
         messages.success(request, _("Saved. Check your spaces."))

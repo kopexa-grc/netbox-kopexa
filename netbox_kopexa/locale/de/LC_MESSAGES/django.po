@@ -211,9 +211,6 @@ msgstr "Wenn jemand anderes die Apps in Kopexa verwaltet, schick der Person dies
 msgid "If you connect a new app later, all assets will be created again as duplicates."
 msgstr "Wenn du später eine neue App verbindest, werden alle Assets noch einmal angelegt."
 
-msgid "Install in Kopexa"
-msgstr "In Kopexa installieren"
-
 msgid "Install the app"
 msgstr "App installieren"
 
@@ -244,11 +241,20 @@ msgstr "Kopexa-Asset"
 msgid "Kopexa assets"
 msgstr "Kopexa-Assets"
 
+msgid "Kopexa can't confirm the setup right now. Please try again in a few minutes."
+msgstr "Kopexa kann die Einrichtung gerade nicht bestätigen. Bitte versuche es in ein paar Minuten noch einmal."
+
 msgid "Kopexa connection"
 msgstr "Kopexa-Verbindung"
 
 msgid "Kopexa connections"
 msgstr "Kopexa-Verbindungen"
+
+msgid "Kopexa couldn't confirm the setup. The link may have expired. Please try again."
+msgstr "Kopexa konnte die Einrichtung nicht bestätigen. Der Link ist möglicherweise abgelaufen. Bitte versuche es noch einmal."
+
+msgid "Kopexa doesn't verify an installation ID you enter here. Only use an ID from someone you trust."
+msgstr "Kopexa prüft eine hier eingegebene Installations-ID nicht. Nutze nur eine ID von jemandem, dem du vertraust."
 
 msgid "Kopexa rejected the login. The app may have been uninstalled or its key revoked."
 msgstr "Die Anmeldung bei Kopexa ist fehlgeschlagen. Möglicherweise wurde die App deinstalliert oder ihr Schlüssel widerrufen."
@@ -550,6 +556,9 @@ msgstr "Diese Inventarnummer ist in Kopexa schon an ein anderes Asset vergeben."
 msgid "This link doesn't match a setup started in this browser. Please start again."
 msgstr "Dieser Link gehört zu keiner Einrichtung aus diesem Browser. Bitte starte noch einmal."
 
+msgid "This link doesn't match a setup started in this browser. Please try again."
+msgstr "Dieser Link passt zu keiner Einrichtung in diesem Browser. Bitte versuche es noch einmal."
+
 msgid "This setup has expired or was started in another browser."
 msgstr "Diese Einrichtung ist abgelaufen oder wurde in einem anderen Browser gestartet."
 
@@ -597,6 +606,9 @@ msgstr "Bei „Nicht ändern“ werden neue geplante Geräte und VMs nicht synch
 
 msgid "Without HTTPS, Kopexa can't redirect you back to NetBox. Enter the two IDs below when you're done."
 msgstr "Ohne HTTPS kann Kopexa dich nicht zu NetBox zurückleiten. Trag die beiden IDs danach unten ein."
+
+msgid "Your setup session has expired. Open Kopexa again to continue."
+msgstr "Deine Einrichtung ist abgelaufen. Öffne Kopexa noch einmal, um fortzufahren."
 
 msgid "“Draft” doesn't reset assets that are already active in Kopexa."
 msgstr "„Entwurf“ setzt Assets nicht zurück, die in Kopexa bereits aktiv sind."

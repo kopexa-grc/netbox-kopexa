@@ -56,20 +56,38 @@ def load_key(connection) -> kopexa.AppKey:
     return kopexa.AppKey.load(crypto.unseal(connection.sealed_key, settings.SECRET_KEY))
 
 
-def connect(connection, **options) -> kopexa.Kopexa:
-    if isolated():
-        raise IsolatedError
+def network() -> dict:
+    """How to reach Kopexa."""
     url = setting("api_url")
     # netbox-docker names both schemes even without a proxy, with None as the address.
     proxies = resolve_proxies(url=url, context={"client": "netbox_kopexa"}) or {}
+    return {
+        "api_url": url,
+        "ca_bundle": setting("ca_bundle"),
+        "proxies": {scheme: address for scheme, address in proxies.items() if address} or None,
+    }
+
+
+def connect(connection, **options) -> kopexa.Kopexa:
+    if isolated():
+        raise IsolatedError
     return kopexa.Kopexa(
         app_id=connection.app_id,
         installation_id=connection.installation_id,
         private_key=load_key(connection),
-        api_url=url,
-        ca_bundle=setting("ca_bundle"),
-        proxies={scheme: address for scheme, address in proxies.items() if address} or None,
+        **network(),
         **options,
+    )
+
+
+def setup(request, connection) -> kopexa.AppSetup:
+    """Lets Kopexa confirm the person of this request."""
+    return kopexa.AppSetup(
+        app_id=connection.app_id,
+        private_key=load_key(connection),
+        session=request.session,
+        app_url=setting("app_url"),
+        **network(),
     )
 
 

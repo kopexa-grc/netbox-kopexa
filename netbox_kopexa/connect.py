@@ -3,7 +3,8 @@
 1. ``begin`` makes a key pair and the link to Kopexa. A person registers the app
    there, and the browser comes back with its ID (``registered``).
 2. The person installs the app and chooses its spaces. The browser comes back with
-   the ID of the installation (``installed``). An app that was connected before is
+   the ID of the installation (``installed``). That ID is no secret, so Kopexa has to
+   confirm that this person may set it up. An app that was connected before is
    installed already: its installation is kept and tried first.
 3. NetBox signs in, shows the spaces, and a person confirms. Before that, nothing of
    the inventory leaves NetBox: anybody can register a public key on an app of theirs.
@@ -20,9 +21,10 @@ from . import client, links
 from .models import Connection, PendingChange, SyncRecord, Target
 
 STATE = "netbox_kopexa_state"
-INSTALLING = "netbox_kopexa_installing"
+CONFIRMED = "netbox_kopexa_confirmed"
 LOGO = "https://raw.githubusercontent.com/kopexa-grc/netbox-kopexa/main/.github/assets/app-logo.png"
 VALID = 60 * 60
+CONFIRMED_VALID = 30 * 60
 
 
 def _absolute(request, name: str) -> str:
@@ -53,7 +55,7 @@ def begin(request, *, again: bool = False) -> Connection:
     connection.base_url = request.build_absolute_uri("/").rstrip("/")
     connection.save()
     request.session[STATE] = {"state": kopexa.new_state(), "until": time.time() + VALID}
-    request.session.pop(INSTALLING, None)
+    request.session.pop(CONFIRMED, None)
     return connection
 
 
@@ -94,18 +96,41 @@ def registered(request, connection) -> str | None:
     if app_id != connection.records_app_id:
         connection.installation_id = ""
     connection.save(update_fields=["app_id", "installation_id"])
-    request.session[INSTALLING] = app_id
     if connection.installation_id:
         try:
             spaces(connection)
+            confirm(request, connection)
             return None
         except kopexa.AuthenticationError:
             # Installed no more. The next installation has another ID.
             connection.installation_id = ""
             connection.save(update_fields=["installation_id"])
         except Exception:
+            confirm(request, connection)
             return None  # the page of the spaces tries again and says what is wrong
-    return install_link(connection)
+    return client.setup(request, connection).start()
+
+
+def confirm(request, connection) -> None:
+    """From now on this session, and only this one, goes on with the setup."""
+    request.session.cycle_key()
+    request.session[CONFIRMED] = {
+        "app_id": connection.app_id,
+        "installation_id": connection.installation_id,
+        "until": time.time() + CONFIRMED_VALID,
+    }
+
+
+def confirmed(request, connection) -> bool:
+    kept = request.session.get(CONFIRMED)
+    return bool(
+        kept
+        and connection.app_id
+        and connection.installation_id
+        and kept["app_id"] == connection.app_id
+        and kept["installation_id"] == connection.installation_id
+        and time.time() < kept["until"]
+    )
 
 
 def install_link(connection) -> str:
@@ -118,12 +143,21 @@ def manage_link(connection) -> str | None:
     return install_link(connection) if connection.app_id else None
 
 
-def installed(request, connection) -> None:
-    """Takes the installation's ID from the return. Raises InvalidInputError."""
-    if not connection.app_id or request.session.get(INSTALLING) != connection.app_id:
-        raise kopexa.InvalidInputError("no installation was started here", field="state")
-    connection.installation_id = kopexa.read_installation(request.GET.urlencode())
+def installed(request, connection) -> str | None:
+    """Takes the installation's ID from the return once Kopexa confirms the person.
+    Returns the link to Kopexa for somebody who comes without a proof."""
+    if not connection.app_id:
+        raise kopexa.InvalidInputError("no app is registered yet", field="app_id")
+    if client.isolated():
+        raise client.IsolatedError
+    setup = client.setup(request, connection)
+    if link := setup.finish(request.GET.urlencode()):
+        return link
+    connection.installation_id = setup.installation_id
     connection.save(update_fields=["installation_id"])
+    setup.end()  # from here on ``confirmed`` answers, also for an ID typed by hand
+    confirm(request, connection)
+    return None
 
 
 @transaction.atomic

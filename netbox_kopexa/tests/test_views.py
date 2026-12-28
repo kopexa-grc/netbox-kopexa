@@ -4,7 +4,7 @@ import json
 import struct
 from pathlib import Path
 from unittest import mock
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, parse_qsl, urlsplit
 
 import kopexa
 from core.models import ObjectType
@@ -44,6 +44,123 @@ class SetupTest(ViewCase):
         link = self.client.get(url("connect"), secure=True).context["link"]
         return parse_qs(urlsplit(link).fragment)["state"][0]
 
+    def sent_to_kopexa(self, response, app="42", **more):
+        """The state a redirect to Kopexa carries."""
+        address = urlsplit(response["Location"])
+        self.assertEqual(
+            address._replace(query="").geturl(), f"{client.setting('app_url')}/apps/{app}/install"
+        )
+        query = dict(parse_qsl(address.query))
+        state = query.pop("state")
+        self.assertEqual(query, more)
+        return state
+
+    def registered(self):
+        """An app is registered, and the browser is on its way to install it."""
+        state = self.begin()
+        response = self.client.get(url("registered"), {"app_id": "42", "state": state}, secure=True)
+        return self.sent_to_kopexa(response)
+
+    def kopexa_says(self, found=None, error=None):
+        return mock.patch.object(kopexa.Kopexa, "confirm_setup", return_value=found, side_effect=error)
+
+    def back(self, state=None, **more):
+        query = {"installation_id": "in-1", "setup_action": "install", **more}
+        if state:
+            query = {"setup_code": "ksc_1", "state": state, **query}
+        query = {name: value for name, value in query.items() if value is not None}
+        response = self.client.get(url("installed"), query, secure=True)
+        self.assertEqual(response["Referrer-Policy"], "no-referrer")
+        return response
+
+    def refused(self, response, text):
+        """An error with a button, and nothing is taken over."""
+        self.assertRedirects(response, url("connect"), fetch_redirect_response=False)
+        self.assertEqual(Connection.objects.get().installation_id, "")
+        page = self.text(self.client.get(url("connect"), secure=True))
+        self.assertIn(text, page)
+        self.assertIn(url("install"), page)
+
+    def test_a_visit_without_a_proof_goes_to_kopexa_once(self):
+        self.registered()
+        state = self.sent_to_kopexa(self.back(installation_id="in-7"), installation_id="in-7")
+        self.assertEqual(Connection.objects.get().installation_id, "")
+        self.refused(self.back(installation_id="in-7"), "right now")
+        with self.kopexa_says("in-7") as confirm:
+            self.refused(self.back(state), "doesn't match")
+            confirm.assert_not_called()
+
+    def test_a_proof_kopexa_could_not_issue(self):
+        self.refused(self.back(self.registered(), setup_code=None), "right now")
+
+    def test_a_proof_for_another_browser(self):
+        self.registered()
+        with self.kopexa_says("in-1") as confirm:
+            self.refused(self.back("x" * 43), "doesn't match")
+            confirm.assert_not_called()
+
+    def test_a_proof_is_good_once(self):
+        state = self.registered()
+        with self.kopexa_says("in-1"):
+            self.back(state)
+            self.assertRedirects(self.back(state), url("connect"), fetch_redirect_response=False)
+
+    def test_a_proof_kopexa_refuses(self):
+        for error, text in (
+            (kopexa.SetupRefusedError("no", status=400), "couldn't confirm"),
+            (kopexa.SetupUnavailableError("no"), "right now"),
+            (kopexa.AuthenticationError("no", status=400), "rejected the login"),
+            (kopexa.ConnectionError("no"), "Can't reach Kopexa"),
+        ):
+            Connection.objects.all().delete()
+            state = self.registered()
+            with self.kopexa_says(error=error):
+                self.refused(self.back(state), text)
+
+    def test_the_proof_expires(self):
+        state = self.registered()
+        later = connect.time.time() + 3601
+        with self.kopexa_says("in-1"), mock.patch.object(connect.time, "time", return_value=later):
+            self.assertRedirects(self.back(state), url("connect"), fetch_redirect_response=False)
+        self.assertEqual(Connection.objects.get().installation_id, "")
+
+    def test_the_setup_belongs_to_the_confirmed_session(self):
+        state = self.registered()
+        with self.kopexa_says("in-1"):
+            self.back(state)
+        Target.objects.create(connection=Connection.objects.get(), space="spaces/s", space_name="ISMS")
+        other = self.client_class()
+        other.force_login(self.admin)
+        later = connect.time.time() + 1801
+        with mock.patch.object(connect, "spaces", return_value=SPACES) as spaces:
+            for browser, now in ((other, connect.time.time()), (self.client, later)):
+                with mock.patch.object(connect.time, "time", return_value=now):
+                    for response in (browser.get(url("spaces")), browser.post(url("start"))):
+                        self.assertRedirects(response, url("connect"), fetch_redirect_response=False)
+                    self.assertIn("expired", self.text(browser.get(url("connect"))))
+            spaces.assert_not_called()
+            self.assertEqual(Connection.objects.get().status, "new")
+            self.assertEqual(self.client.get(url("spaces")).status_code, 200)
+
+    def test_the_proof_alone_is_not_enough(self):
+        state = self.registered()
+        self.client.force_login(get_user_model().objects.create_user("guest"))
+        with self.kopexa_says("in-1") as confirm:
+            self.client.get(
+                url("installed"), {"installation_id": "in-1", "setup_code": "k", "state": state}, secure=True
+            )
+            confirm.assert_not_called()
+        self.assertEqual(Connection.objects.get().installation_id, "")
+
+    def test_the_button_draws_a_new_state(self):
+        old = self.registered()
+        state = self.sent_to_kopexa(self.client.get(url("install"), secure=True))
+        self.assertNotEqual(old, state)
+        Connection.objects.update(sealed_key="broken")
+        self.assertRedirects(self.client.get(url("install")), url("connect"), fetch_redirect_response=False)
+        Connection.objects.update(app_id="")
+        self.assertRedirects(self.client.get(url("install")), url("connect"), fetch_redirect_response=False)
+
     def test_the_registration_names_a_logo_that_exists(self):
         self.begin()
         link = self.client.get(url("connect"), secure=True).context["link"]
@@ -61,8 +178,12 @@ class SetupTest(ViewCase):
         connection = Connection.objects.get()
         self.assertNotIn("PRIVATE", connection.sealed_key)
         response = self.client.get(url("registered"), {"app_id": "42", "state": state}, secure=True)
-        self.assertEqual(response["Location"], f"{client.setting('app_url')}/apps/42/install")
-        response = self.client.get(url("installed"), {"installation_id": "in-1"}, secure=True)
+        state = self.sent_to_kopexa(response)
+        before = self.client.session.session_key
+        with self.kopexa_says("in-1") as confirm:
+            response = self.back(state)
+        confirm.assert_called_once_with("ksc_1", state=state)
+        self.assertNotEqual(self.client.session.session_key, before)
         self.assertRedirects(response, url("spaces"), fetch_redirect_response=False)
         with mock.patch.object(connect, "spaces", return_value=SPACES):
             self.assertIn("ISMS", self.text(self.client.get(url("spaces"))))
@@ -98,6 +219,7 @@ class SetupTest(ViewCase):
         self.client.post(url("connect"))
         html = self.text(self.client.get(url("connect")))
         self.assertIn("Without HTTPS", html)
+        self.assertIn("Kopexa doesn't verify an installation ID", html)
         self.assertNotIn("PRIVATE KEY", html)
         self.client.post(url("manual"), {"app_id": "4x", "installation_id": "i"})
         self.assertEqual(Connection.objects.get().app_id, "")
