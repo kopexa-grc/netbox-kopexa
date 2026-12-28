@@ -28,7 +28,7 @@ flowchart LR
 
 | Plugin | NetBox | Python |
 |---|---|---|
-| 0.1 | 4.5 to 4.7 | 3.12 or newer |
+| 0.2, 0.1 | 4.5 to 4.7 | 3.12 or newer |
 
 1. Install the plugin in NetBox's virtual environment:
 
@@ -58,7 +58,8 @@ The sync runs in the background worker (`manage.py rqworker`). For netbox-docker
 
 1. Open **Kopexa → Overview** and click **Connect to Kopexa**.
 2. In Kopexa, review the permissions, register the app and select the spaces it can access.
-3. Back in NetBox, select the spaces to sync to.
+3. Kopexa takes you back to NetBox and confirms that you manage the app. Select the spaces to
+   sync to. After 30 minutes, NetBox asks you to confirm again in Kopexa.
 4. On the overview, click **Asset types by role** and check the types. An asset's type can't be
    changed later.
 5. Review the selection and start the sync. Nothing is sent before that.
