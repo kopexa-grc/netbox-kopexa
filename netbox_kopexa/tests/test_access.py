@@ -159,7 +159,7 @@ class AgainTest(ViewCase):
             response = self.client.get(url("registered"), {"app_id": app_id, "state": state}, secure=True)
         connection = Connection.objects.get()
         self.assertEqual((connection.app_id, connection.status), (app_id, "new"))
-        return response["Location"], connection.installation_id, asked.called
+        return response["Location"].partition("?")[0], connection.installation_id, asked.called
 
     def test_an_app_that_is_still_installed_needs_no_second_visit(self):
         self.assertEqual(self.back("1", {"return_value": SPACES}), (url("spaces"), "i", True))
@@ -188,8 +188,8 @@ class AgainTest(ViewCase):
         self.assertNotIn(url("spaces"), html)
         Connection.objects.update(app_id="1")
         html = self.text(self.client.get(url("connect")))
-        self.assertIn(url("spaces"), html, "the way on after a failure")
-        self.assertNotIn("Install in Kopexa", html)
+        self.assertNotIn(url("spaces"), html, "nobody confirmed this session")
+        self.assertIn(url("install"), html)
 
     def test_another_app_starts_without_the_old_records(self):
         self.device()

@@ -32,8 +32,8 @@
     <h2 class="card-header">2. {% trans "Install the app" %}</h2>
     <div class="card-body">
       <p>{% trans "Select the spaces NetBox can write to." %}</p>
-      {% if connection.app_id and connection.installation_id %}<a class="btn btn-primary" href="{% url 'plugins:netbox_kopexa:spaces' %}">{% trans "Continue" %}</a>
-      {% elif install_link %}<a class="btn btn-primary" href="{{ install_link }}" rel="noreferrer">{% trans "Install in Kopexa" %}</a>{% endif %}
+      {% if confirmed %}<a class="btn btn-primary" href="{% url 'plugins:netbox_kopexa:spaces' %}">{% trans "Continue" %}</a>
+      {% elif connection.app_id %}<a class="btn btn-primary" href="{% url 'plugins:netbox_kopexa:install' %}" rel="noreferrer">{% trans "Continue in Kopexa" %}</a>{% endif %}
     </div>
   </div>
   <details class="card"{% if not manifest.redirect_url %} open{% endif %}>
@@ -46,6 +46,7 @@
       <pre class="user-select-all">{{ manifest.setup_url }}</pre>
       <form method="post" action="{% url 'plugins:netbox_kopexa:manual' %}">{% csrf_token %}
         {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label><input class="form-control" id="{{ field.id_for_label }}" name="{{ field.html_name }}" value="{{ field.value|default:'' }}" required></div>{% endfor %}
+        <p class="form-text">{% trans "Kopexa doesn't verify an installation ID you enter here. Only use an ID from someone you trust." %}</p>
         <button class="btn btn-primary">{% trans "Continue" %}</button>
       </form>
     </div>

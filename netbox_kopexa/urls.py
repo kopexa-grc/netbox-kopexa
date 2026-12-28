@@ -8,6 +8,7 @@ urlpatterns = [
     path("overview/", views.Overview.as_view(), name="overview"),
     path("connect/", views.Connect.as_view(), name="connect"),
     path("connect/registered/", views.Registered.as_view(), name="registered"),
+    path("connect/install/", views.Install.as_view(), name="install"),
     path("connect/installed/", views.Installed.as_view(), name="installed"),
     path("connect/manual/", views.Manual.as_view(), name="manual"),
     path("connect/spaces/", views.Spaces.as_view(), name="spaces"),

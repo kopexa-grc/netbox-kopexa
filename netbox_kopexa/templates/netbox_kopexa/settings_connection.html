@@ -23,7 +23,7 @@
       <h2 class="card-header">{% trans "Troubleshooting" %}</h2>
       <div class="card-body">
         <h3 class="h4">{% trans "App was reinstalled" %}</h3>
-        <p>{% trans "Reinstalling creates a new installation ID. You can find it on the app's page in Kopexa." %}</p>
+        <p>{% trans "Reinstalling creates a new installation ID. You can find it on the app's page in Kopexa." %} {% trans "Kopexa doesn't verify an installation ID you enter here. Only use an ID from someone you trust." %}</p>
         <form class="d-flex gap-2 mb-4" method="post" action="{% url 'plugins:netbox_kopexa:reinstalled' %}">{% csrf_token %}
           <input class="form-control" name="installation_id" required aria-label="{{ form.installation_id.label }}" placeholder="{{ form.installation_id.label }}">
           <button class="btn btn-primary flex-shrink-0">{% trans "Save" %}</button>
