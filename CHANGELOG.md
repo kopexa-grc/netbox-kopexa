@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.2.1...v0.2.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* large syncs no longer exceed Kopexa's request limit ([#14](https://github.com/kopexa-grc/netbox-kopexa/issues/14)) ([0a856d2](https://github.com/kopexa-grc/netbox-kopexa/commit/0a856d2d911bc7fbe95ff08c9702e29ef25fe5f1))
+
 ## [0.2.1](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.2.0...v0.2.1) (2026-12-31)
 
 
