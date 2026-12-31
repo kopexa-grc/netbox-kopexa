@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.2.0...v0.2.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* allow version 0.5 of the kopexa package ([#12](https://github.com/kopexa-grc/netbox-kopexa/issues/12)) ([886eb7f](https://github.com/kopexa-grc/netbox-kopexa/commit/886eb7f817f985408389c9b9fcc907951312e360))
+
 ## [0.2.0](https://github.com/kopexa-grc/netbox-kopexa/compare/v0.1.2...v0.2.0) (2026-12-28)
 
 
